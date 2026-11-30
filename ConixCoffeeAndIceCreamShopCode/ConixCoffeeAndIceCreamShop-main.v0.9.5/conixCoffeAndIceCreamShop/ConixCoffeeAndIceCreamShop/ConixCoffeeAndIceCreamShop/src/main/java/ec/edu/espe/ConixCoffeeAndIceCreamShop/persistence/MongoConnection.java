@@ -1,0 +1,54 @@
+package ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence;
+
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoDatabase;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import org.bson.Document;
+
+public class MongoConnection {
+
+    private static final Path URI_FILE = Paths.get("mongodb.uri");
+    private static final String DATABASE_NAME = "ConixCoffeeAndIceCreamShop";
+
+    private static MongoClient client;
+
+    private MongoConnection() {
+    }
+
+    public static synchronized MongoDatabase getDatabase() {
+        if (client == null) {
+            client = MongoClients.create(readUri());
+        }
+
+        return client.getDatabase(DATABASE_NAME);
+    }
+
+    private static String readUri() {
+        try {
+            String uri = Files.readString(URI_FILE, StandardCharsets.UTF_8)
+                    .replace("﻿", "")
+                    .trim();
+
+            if (!uri.startsWith("mongodb")) {
+                throw new IllegalStateException(
+                        "Paste your MongoDB URI in the file mongodb.uri");
+            }
+
+            return uri;
+        } catch (IOException e) {
+            throw new IllegalStateException(
+                    "The file mongodb.uri was not found in the project folder.", e);
+        }
+    }
+
+    public static void main(String[] args) {
+        getDatabase().runCommand(new Document("ping", 1));
+        System.out.println("Connected to MongoDB");
+        client.close();
+    }
+}
