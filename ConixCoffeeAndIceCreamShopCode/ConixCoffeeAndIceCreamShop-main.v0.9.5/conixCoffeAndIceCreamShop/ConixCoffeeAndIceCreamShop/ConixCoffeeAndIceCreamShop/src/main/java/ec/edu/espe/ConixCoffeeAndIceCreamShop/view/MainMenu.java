@@ -19,6 +19,7 @@ import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.OrderJsonManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.PackagingJsonManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductFileManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductJsonManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.PromotionJsonManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ShiftJsonManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.TaxJsonManager;
@@ -30,6 +31,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import com.mongodb.MongoException;
 
 public class MainMenu {
 
@@ -102,6 +104,7 @@ public class MainMenu {
 
     public void start() {
         loadProducts();
+        syncProductsWithMongo();
         loadCustomers();
         loadOrders();
         loadPromotions();
@@ -135,6 +138,30 @@ public class MainMenu {
             System.out.println(
                     "Error loading products: " + e.getMessage());
             products.addAll(productFileManager.loadProducts());
+        }
+    }
+
+    // MongoDB is the main source. The first time, local products are uploaded.
+    private void syncProductsWithMongo() {
+        try {
+            ProductMongoManager mongoManager = new ProductMongoManager();
+            List<Product> mongoProducts = mongoManager.readProducts();
+
+            if (mongoProducts.isEmpty()) {
+                products.forEach(mongoManager::createProduct);
+                System.out.println("Products uploaded to MongoDB: "
+                        + products.size());
+            } else {
+                products.clear();
+                products.addAll(mongoProducts);
+                System.out.println("Products read from MongoDB: "
+                        + products.size());
+            }
+
+        } catch (MongoException | IllegalStateException e) {
+            System.out.println(
+                    "MongoDB not available, using local data: "
+                    + e.getMessage());
         }
     }
 
@@ -234,7 +261,7 @@ public class MainMenu {
     }
 
     private void initializeMenus() {
-        productMenu = new ProductMenu(products, scanner);
+        productMenu = new ProductMenu(products, orders, scanner);
         customerMenu = new CustomerMenu(customers, scanner);
 
         orderMenu = new OrderMenu(

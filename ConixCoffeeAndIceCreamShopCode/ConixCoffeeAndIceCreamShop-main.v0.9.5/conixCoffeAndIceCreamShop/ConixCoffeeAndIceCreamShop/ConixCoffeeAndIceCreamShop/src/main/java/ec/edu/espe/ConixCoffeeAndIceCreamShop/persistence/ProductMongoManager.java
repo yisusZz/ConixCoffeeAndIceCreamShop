@@ -1,0 +1,98 @@
+package ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence;
+
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Sorts;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Beverage;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.IceCream;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OtherProduct;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
+import java.util.ArrayList;
+import java.util.List;
+import org.bson.Document;
+
+public class ProductMongoManager {
+
+    private MongoCollection<Document> getCollection() {
+        return MongoConnection.getDatabase().getCollection("products");
+    }
+
+    // CREATE
+    public void createProduct(Product product) {
+        getCollection().insertOne(toDocument(product));
+    }
+
+    // READ
+    public List<Product> readProducts() {
+        List<Product> products = new ArrayList<>();
+
+        for (Document document : getCollection().find()
+                .sort(Sorts.ascending("_id"))) {
+            products.add(toProduct(document));
+        }
+
+        return products;
+    }
+
+    // UPDATE
+    public boolean updateProduct(Product product) {
+        return getCollection()
+                .replaceOne(Filters.eq("_id", product.getId()),
+                        toDocument(product))
+                .getMatchedCount() > 0;
+    }
+
+    // DELETE
+    public boolean deleteProduct(int id) {
+        return getCollection()
+                .deleteOne(Filters.eq("_id", id))
+                .getDeletedCount() > 0;
+    }
+
+    private Document toDocument(Product product) {
+        Document document = new Document("_id", product.getId())
+                .append("name", product.getName())
+                .append("sellingPrice", toDouble(product.getSellingPrice()))
+                .append("cost", toDouble(product.getCost()));
+
+        if (product instanceof IceCream iceCream) {
+            document.append("type", "ICECREAM")
+                    .append("portion", iceCream.getPortion())
+                    .append("extrasCost", toDouble(iceCream.getExtrasCost()))
+                    .append("flavour", iceCream.getFlavour());
+        } else if (product instanceof Beverage beverage) {
+            document.append("type", "BEVERAGE")
+                    .append("size", String.valueOf(beverage.getSize()))
+                    .append("temperature", beverage.isTemperature());
+        } else {
+            document.append("type", "PRODUCT");
+        }
+
+        return document;
+    }
+
+    private Product toProduct(Document document) {
+        int id = document.get("_id", Number.class).intValue();
+        String name = document.getString("name");
+        float price = document.get("sellingPrice", Number.class).floatValue();
+        float cost = document.get("cost", Number.class).floatValue();
+
+        return switch (document.getString("type")) {
+            case "ICECREAM" -> new IceCream(
+                    document.get("portion", Number.class).intValue(),
+                    document.get("extrasCost", Number.class).floatValue(),
+                    document.getString("flavour"),
+                    id, name, price, cost);
+            case "BEVERAGE" -> new Beverage(
+                    document.getString("size").charAt(0),
+                    document.getBoolean("temperature"),
+                    id, name, price, cost);
+            default -> new OtherProduct(id, name, price, cost);
+        };
+    }
+
+    // Avoids storing 0.4f as 0.4000000059604645
+    private double toDouble(float value) {
+        return Double.parseDouble(Float.toString(value));
+    }
+}

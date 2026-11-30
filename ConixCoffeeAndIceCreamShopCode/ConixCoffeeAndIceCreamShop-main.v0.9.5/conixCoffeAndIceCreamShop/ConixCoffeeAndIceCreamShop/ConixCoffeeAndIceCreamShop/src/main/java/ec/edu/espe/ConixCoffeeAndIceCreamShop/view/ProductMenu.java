@@ -4,9 +4,11 @@ package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.*;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductJsonManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductFileManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductMongoManager;
 
 import java.io.IOException;
 import java.util.List;
+import com.mongodb.MongoException;
 import java.util.Scanner;
 
 public class ProductMenu {
@@ -16,7 +18,13 @@ public class ProductMenu {
     private final ProductJsonManager productJsonManager;
     private final ProductFileManager productFileManager;
 
-    public ProductMenu(List<Product> products, Scanner scanner) {
+    private final ProductMongoManager productMongoManager =
+            new ProductMongoManager();
+    private final List<Order> orders;
+
+    public ProductMenu(List<Product> products, List<Order> orders,
+            Scanner scanner) {
+    this.orders = orders;
     this.products = products;
     this.scanner = scanner;
     this.productJsonManager = new ProductJsonManager();
@@ -32,6 +40,8 @@ public class ProductMenu {
             System.out.println("1. Register product");
             System.out.println("2. List products");
             System.out.println("3. Check profitability");
+            System.out.println("4. Update product");
+            System.out.println("5. Delete product");
             System.out.println("0. Return");
 
             option = readInt("Select an option: ");
@@ -45,6 +55,12 @@ public class ProductMenu {
                     break;
                 case 3:
                     showProductProfit();
+                    break;
+                case 4:
+                    updateProduct();
+                    break;
+                case 5:
+                    deleteProduct();
                     break;
                 case 0:
                     System.out.println("Returning to main menu.");
@@ -122,20 +138,115 @@ public class ProductMenu {
                 break;
         }
 
-        products.add(product);
+        try {
+            productMongoManager.createProduct(product);
+        } catch (MongoException | IllegalStateException e) {
+            System.out.println("Error saving product: " + e.getMessage());
+            return;
+        }
 
+        products.add(product);
+        saveLocalCopies();
+        System.out.println("Product registered successfully.");
+    }
+
+    private void updateProduct() {
+        if (products.isEmpty()) {
+            System.out.println("Register products first.");
+            return;
+        }
+
+        listProducts();
+        Product product = findProduct(readInt("Enter product ID: "));
+
+        if (product == null) {
+            System.out.println("Product not found.");
+            return;
+        }
+
+        String oldName = product.getName();
+        float oldPrice = product.getSellingPrice();
+        float oldCost = product.getCost();
+
+        product.setName(readText("New name: "));
+        product.setSellingPrice(readNonNegativeFloat("New selling price: "));
+        product.setCost(readNonNegativeFloat("New cost: "));
+
+        boolean updated = false;
+
+        try {
+            updated = productMongoManager.updateProduct(product);
+
+            if (!updated) {
+                System.out.println("Product not found in MongoDB.");
+            }
+        } catch (MongoException | IllegalStateException e) {
+            System.out.println("Error updating product: " + e.getMessage());
+        }
+
+        if (!updated) {
+            product.setName(oldName);
+            product.setSellingPrice(oldPrice);
+            product.setCost(oldCost);
+            return;
+        }
+
+        saveLocalCopies();
+        System.out.println("Product updated successfully.");
+    }
+
+    private void deleteProduct() {
+        if (products.isEmpty()) {
+            System.out.println("Register products first.");
+            return;
+        }
+
+        listProducts();
+        Product product = findProduct(readInt("Enter product ID: "));
+
+        if (product == null) {
+            System.out.println("Product not found.");
+            return;
+        }
+
+        // Orders store the product ID, so a used product cannot be removed.
+        boolean usedInOrders = orders.stream()
+                .flatMap(order -> order.getOrderDetails().stream())
+                .anyMatch(detail ->
+                        detail.getProduct().getId() == product.getId());
+
+        if (usedInOrders) {
+            System.out.println("This product is part of an order.");
+            return;
+        }
+
+        if (!readText("Delete " + product.getName() + "? (Y/N): ")
+                .equalsIgnoreCase("Y")) {
+            return;
+        }
+
+        try {
+            if (!productMongoManager.deleteProduct(product.getId())) {
+                System.out.println("Product not found in MongoDB.");
+                return;
+            }
+        } catch (MongoException | IllegalStateException e) {
+            System.out.println("Error deleting product: " + e.getMessage());
+            return;
+        }
+
+        products.remove(product);
+        saveLocalCopies();
+        System.out.println("Product deleted successfully.");
+    }
+
+    // JSON and CSV files are kept as a local copy.
+    private void saveLocalCopies() {
         try {
             productJsonManager.saveProducts(products);
             productFileManager.saveProducts(products);
-
-            System.out.println(
-                    "Product registered and saved successfully.");
-
         } catch (IOException e) {
-            products.remove(product);
-
-            System.out.println(
-                    "Error saving product: " + e.getMessage());
+            System.out.println("Error saving local copy: " + e.getMessage());
         }
     }
 
