@@ -33,6 +33,20 @@ public class ProductMongoManager {
 
         return products;
     }
+    
+    // FIND BY ID
+    public Product findProductById(int id) {
+        Document document = getCollection()
+                .find(Filters.eq("_id", id))
+                .first();
+
+        if (document == null) {
+            return null;
+        }
+
+        return toProduct(document);
+    }
+
 
     // UPDATE
     public boolean updateProduct(Product product) {
@@ -48,6 +62,7 @@ public class ProductMongoManager {
                 .deleteOne(Filters.eq("_id", id))
                 .getDeletedCount() > 0;
     }
+    
 
     private Document toDocument(Product product) {
         Document document = new Document("_id", product.getId())
