@@ -37,6 +37,7 @@ ec\edu\espe\ConixCoffeeAndIceCreamShop\view\FrmLogin.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\persistence\JsonFileManager.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\view\FrmCustomers.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\model\IceCream.class
+ec\edu\espe\ConixCoffeeAndIceCreamShop\controller\LoginController$1.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\view\CustomerMenu.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\view\MainMenu.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\view\TaxPackagingMenu.class
@@ -45,6 +46,7 @@ ec\edu\espe\ConixCoffeeAndIceCreamShop\model\Employee.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\model\OtherProduct.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\model\Promotion.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\model\Customer.class
+ec\edu\espe\ConixCoffeeAndIceCreamShop\controller\LoginController.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\persistence\MongoConnection.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\persistence\OrderJsonManager$1.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\persistence\OrderJsonManager$OrderData.class

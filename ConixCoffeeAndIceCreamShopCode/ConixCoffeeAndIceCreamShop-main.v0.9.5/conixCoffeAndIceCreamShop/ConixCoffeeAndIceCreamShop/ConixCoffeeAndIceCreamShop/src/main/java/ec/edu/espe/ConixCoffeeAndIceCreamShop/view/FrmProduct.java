@@ -2,12 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
+
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.controller.ProductController;
-import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
-
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OtherProduct;
+import javax.swing.JOptionPane;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.IceCream;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Beverage;
 /**
  *
  * @author Aleandro Fuel
@@ -113,7 +117,7 @@ public class FrmProduct extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(143, 143, 143)
                         .addComponent(jLabel1)))
-                .addContainerGap(222, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -191,16 +195,22 @@ public class FrmProduct extends javax.swing.JFrame {
         jLabel5.setText("Actions");
 
         btnCreateProduct.setText("Create");
+        btnCreateProduct.addActionListener(this::btnCreateProductActionPerformed);
 
         btnSearchProduct.setText("Search");
+        btnSearchProduct.addActionListener(this::btnSearchProductActionPerformed);
 
         btnUpdateProduct.setText("Update");
+        btnUpdateProduct.addActionListener(this::btnUpdateProductActionPerformed);
 
         btnDeleteProduct.setText("Delete");
+        btnDeleteProduct.addActionListener(this::btnDeleteProductActionPerformed);
 
         btnShowAllProducts.setText("Show All");
+        btnShowAllProducts.addActionListener(this::btnShowAllProductsActionPerformed);
 
         btnClearFields.setText("Clear");
+        btnClearFields.addActionListener(this::btnClearFieldsActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -267,7 +277,7 @@ public class FrmProduct extends javax.swing.JFrame {
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jScrollPane1))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 536, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jPanel4Layout.setVerticalGroup(
@@ -315,10 +325,9 @@ public class FrmProduct extends javax.swing.JFrame {
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -341,6 +350,228 @@ public class FrmProduct extends javax.swing.JFrame {
     private void txtSellingPriceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSellingPriceActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtSellingPriceActionPerformed
+
+    private void btnCreateProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateProductActionPerformed
+        // TODO add your handling code here:
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+            String name = txtProductName.getText().trim();
+            float sellingPrice = Float.parseFloat(txtSellingPrice.getText().trim());
+            float cost = Float.parseFloat(txtCost.getText().trim());
+
+            String type = cmbProductType.getSelectedItem().toString();
+
+            if (id <= 0 || name.isEmpty() || sellingPrice < 0 || cost < 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Please enter valid product information.");
+                return;
+            }
+
+            if (!type.equals("OTHER")) {
+                JOptionPane.showMessageDialog(this,
+                        "For now, only OTHER products can be registered.");
+                return;
+            }
+
+            OtherProduct product = new OtherProduct(
+                    id, name, sellingPrice, cost);
+
+            productController.createProduct(product);
+
+            JOptionPane.showMessageDialog(this,
+                    "Product created successfully!");
+
+            loadProducts();
+
+            txtProductId.setText("");
+            txtProductName.setText("");
+            txtSellingPrice.setText("");
+            txtCost.setText("");
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "ID, selling price and cost must be numeric.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error creating product: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnCreateProductActionPerformed
+
+    private void btnSearchProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchProductActionPerformed
+        // TODO add your handling code here:
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+
+            Product product = productController.findProductById(id);
+
+            if (product == null) {
+                JOptionPane.showMessageDialog(this,
+                        "Product not found.");
+
+                txtProductName.setText("");
+                txtSellingPrice.setText("");
+                txtCost.setText("");
+
+                return;
+            }
+
+            txtProductName.setText(product.getName());
+            txtSellingPrice.setText(String.valueOf(product.getSellingPrice()));
+            txtCost.setText(String.valueOf(product.getCost()));
+
+            if (product instanceof IceCream) {
+                cmbProductType.setSelectedItem("ICECREAM");
+            } else if (product instanceof Beverage) {
+                cmbProductType.setSelectedItem("BEVERAGE");
+            } else {
+                cmbProductType.setSelectedItem("OTHER");
+            }
+
+            JOptionPane.showMessageDialog(this,
+                    "Product found successfully!");
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter a valid Product ID.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error searching product: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnSearchProductActionPerformed
+
+    private void btnUpdateProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateProductActionPerformed
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+            String name = txtProductName.getText().trim();
+            float sellingPrice = Float.parseFloat(txtSellingPrice.getText().trim());
+            float cost = Float.parseFloat(txtCost.getText().trim());
+
+            String type = cmbProductType.getSelectedItem().toString();
+
+            if (id <= 0 || name.isEmpty() || sellingPrice < 0 || cost < 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Please enter valid product information.");
+                return;
+            }
+
+            if (!type.equals("OTHER")) {
+                JOptionPane.showMessageDialog(this,
+                        "For now, only OTHER products can be updated.");
+                return;
+            }
+
+            Product existingProduct = productController.findProductById(id);
+
+            if (existingProduct == null) {
+                JOptionPane.showMessageDialog(this,
+                        "Product not found.");
+                return;
+            }
+
+            OtherProduct updatedProduct = new OtherProduct(
+                    id, name, sellingPrice, cost);
+
+            boolean updated = productController.updateProduct(updatedProduct);
+
+            if (updated) {
+                JOptionPane.showMessageDialog(this,
+                        "Product updated successfully!");
+
+                loadProducts();
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Product could not be updated.");
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "ID, selling price and cost must be numeric.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error updating product: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnUpdateProductActionPerformed
+
+    private void btnDeleteProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteProductActionPerformed
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+
+            if (id <= 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Please enter a valid Product ID.");
+                return;
+            }
+
+            Product product = productController.findProductById(id);
+
+            if (product == null) {
+                JOptionPane.showMessageDialog(this,
+                        "Product not found.");
+                return;
+            }
+
+            int confirmation = JOptionPane.showConfirmDialog(
+                    this,
+                    "Are you sure you want to delete this product?",
+                    "Confirm Deletion",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if (confirmation == JOptionPane.YES_OPTION) {
+
+                boolean deleted = productController.deleteProduct(id);
+
+                if (deleted) {
+                    JOptionPane.showMessageDialog(this,
+                            "Product deleted successfully!");
+
+                    loadProducts();
+
+                    txtProductId.setText("");
+                    txtProductName.setText("");
+                    txtSellingPrice.setText("");
+                    txtCost.setText("");
+
+                } else {
+                    JOptionPane.showMessageDialog(this,
+                            "Product could not be deleted.");
+                }
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter a valid Product ID.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error deleting product: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnDeleteProductActionPerformed
+
+    private void btnShowAllProductsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowAllProductsActionPerformed
+        // TODO add your handling code here:    
+    try {
+        loadProducts();
+
+        JOptionPane.showMessageDialog(this,
+                "Products loaded successfully!");
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+                "Error loading products: " + e.getMessage());
+            }
+    }//GEN-LAST:event_btnShowAllProductsActionPerformed
+
+    private void btnClearFieldsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearFieldsActionPerformed
+        // TODO add your handling code here:
+        txtProductId.setText("");
+        txtProductName.setText("");
+        txtSellingPrice.setText("");
+        txtCost.setText("");
+
+        cmbProductType.setSelectedIndex(0);
+
+        tblProducts.clearSelection();
+    }//GEN-LAST:event_btnClearFieldsActionPerformed
 
     /**
      * @param args the command line arguments
