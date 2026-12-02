@@ -54,7 +54,6 @@ ec\edu\espe\ConixCoffeeAndIceCreamShop\model\OrderDetail.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\persistence\CustomerJsonManager.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\persistence\CustomerJsonManager$1.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\model\Authenticatable.class
-products\csv.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\view\ShiftMenu.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\view\FrmProduct$1.class
 ec\edu\espe\ConixCoffeeAndIceCreamShop\view\OrderMenu.class
