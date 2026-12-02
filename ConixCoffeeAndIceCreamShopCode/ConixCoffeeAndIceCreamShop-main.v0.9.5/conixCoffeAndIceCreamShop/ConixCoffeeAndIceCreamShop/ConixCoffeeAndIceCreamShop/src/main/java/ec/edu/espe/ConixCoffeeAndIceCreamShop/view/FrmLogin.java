@@ -4,19 +4,47 @@
  */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
+import java.awt.event.ActionListener;
+
 /**
  *
- * @author Aleandro Fuel
+ * @author Jesus Garcia, @ESPE
  */
 public class FrmLogin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
+
+    private final char defaultEchoChar;
+    private ActionListener loginListener;
 
     /**
      * Creates new form FrmLogin
      */
     public FrmLogin() {
         initComponents();
+        defaultEchoChar = pwdPassword.getEchoChar();
+        getRootPane().setDefaultButton(btnLogin);
+    }
+
+    public void setLoginListener(ActionListener loginListener) {
+        this.loginListener = loginListener;
+    }
+
+    public String getUsername() {
+        return txtUser.getText().trim();
+    }
+
+    public String getPassword() {
+        return new String(pwdPassword.getPassword());
+    }
+
+    public void showMessage(String message) {
+        lblMessage.setText(message);
+    }
+
+    public void clearPassword() {
+        pwdPassword.setText("");
+        pwdPassword.requestFocusInWindow();
     }
 
     /**
@@ -28,47 +56,151 @@ public class FrmLogin extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        pnlMain = new javax.swing.JPanel();
+        pnlHeader = new javax.swing.JPanel();
+        lblLogo = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
+        pnlForm = new javax.swing.JPanel();
+        lblUser = new javax.swing.JLabel();
+        txtUser = new javax.swing.JTextField();
+        lblPassword = new javax.swing.JLabel();
+        pwdPassword = new javax.swing.JPasswordField();
+        pnlBottom = new javax.swing.JPanel();
+        chkShowPassword = new javax.swing.JCheckBox();
+        pnlButtons = new javax.swing.JPanel();
+        btnLogin = new javax.swing.JButton();
+        btnExit = new javax.swing.JButton();
+        lblMessage = new javax.swing.JLabel();
+        lblCopyright = new javax.swing.JLabel();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Iniciar sesión");
+        setResizable(false);
+
+        pnlMain.setBackground(new java.awt.Color(250, 218, 221));
+        pnlMain.setPreferredSize(new java.awt.Dimension(380, 420));
+        pnlMain.setLayout(new java.awt.BorderLayout());
+
+        pnlHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 0, 5, 0));
+        pnlHeader.setOpaque(false);
+        pnlHeader.setLayout(new java.awt.BorderLayout());
+
+        lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo_small.png"))); // NOI18N
+        pnlHeader.add(lblLogo, java.awt.BorderLayout.CENTER);
+
+        lblTitle.setFont(new java.awt.Font("Dialog", 1, 18)); // NOI18N
+        lblTitle.setForeground(new java.awt.Color(111, 78, 55));
+        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitle.setText("Iniciar sesión");
+        pnlHeader.add(lblTitle, java.awt.BorderLayout.SOUTH);
+
+        pnlMain.add(pnlHeader, java.awt.BorderLayout.NORTH);
+
+        pnlForm.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 35, 15, 35));
+        pnlForm.setOpaque(false);
+        pnlForm.setLayout(new java.awt.GridLayout(2, 2, 10, 12));
+
+        lblUser.setForeground(new java.awt.Color(62, 36, 24));
+        lblUser.setText("Usuario:");
+        pnlForm.add(lblUser);
+        pnlForm.add(txtUser);
+
+        lblPassword.setForeground(new java.awt.Color(62, 36, 24));
+        lblPassword.setText("Contraseña:");
+        pnlForm.add(lblPassword);
+        pnlForm.add(pwdPassword);
+
+        pnlMain.add(pnlForm, java.awt.BorderLayout.CENTER);
+
+        pnlBottom.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 35, 8, 35));
+        pnlBottom.setOpaque(false);
+        pnlBottom.setLayout(new java.awt.GridLayout(4, 1, 0, 4));
+
+        chkShowPassword.setForeground(new java.awt.Color(62, 36, 24));
+        chkShowPassword.setText("Mostrar contraseña");
+        chkShowPassword.setOpaque(false);
+        chkShowPassword.addActionListener(this::chkShowPasswordActionPerformed);
+        pnlBottom.add(chkShowPassword);
+
+        pnlButtons.setOpaque(false);
+        pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 15, 5));
+
+        btnLogin.setBackground(new java.awt.Color(111, 78, 55));
+        btnLogin.setForeground(new java.awt.Color(255, 245, 240));
+        btnLogin.setText("Ingresar");
+        btnLogin.addActionListener(this::btnLoginActionPerformed);
+        pnlButtons.add(btnLogin);
+
+        btnExit.setText("Salir");
+        btnExit.addActionListener(this::btnExitActionPerformed);
+        pnlButtons.add(btnExit);
+
+        pnlBottom.add(pnlButtons);
+
+        lblMessage.setForeground(new java.awt.Color(176, 58, 72));
+        lblMessage.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblMessage.setText(" ");
+        pnlBottom.add(lblMessage);
+
+        lblCopyright.setFont(new java.awt.Font("Dialog", 0, 11)); // NOI18N
+        lblCopyright.setForeground(new java.awt.Color(111, 78, 55));
+        lblCopyright.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCopyright.setText("© 2026 Conix Coffee and Ice Cream Shop");
+        pnlBottom.add(lblCopyright);
+
+        pnlMain.add(pnlBottom, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(pnlMain, java.awt.BorderLayout.CENTER);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
+        if (getUsername().isEmpty() || getPassword().isEmpty()) {
+            showMessage("Ingresa tu usuario y contraseña.");
+            return;
+        }
+
+        showMessage(" ");
+
+        if (loginListener != null) {
+            loginListener.actionPerformed(evt);
+        }
+    }//GEN-LAST:event_btnLoginActionPerformed
+
+    private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_btnExitActionPerformed
+
+    private void chkShowPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowPasswordActionPerformed
+        pwdPassword.setEchoChar(chkShowPassword.isSelected() ? (char) 0 : defaultEchoChar);
+    }//GEN-LAST:event_chkShowPasswordActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FrmLogin().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnExit;
+    private javax.swing.JButton btnLogin;
+    private javax.swing.JCheckBox chkShowPassword;
+    private javax.swing.JLabel lblCopyright;
+    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblMessage;
+    private javax.swing.JLabel lblPassword;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblUser;
+    private javax.swing.JPanel pnlBottom;
+    private javax.swing.JPanel pnlButtons;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JPanel pnlHeader;
+    private javax.swing.JPanel pnlMain;
+    private javax.swing.JPasswordField pwdPassword;
+    private javax.swing.JTextField txtUser;
     // End of variables declaration//GEN-END:variables
 }

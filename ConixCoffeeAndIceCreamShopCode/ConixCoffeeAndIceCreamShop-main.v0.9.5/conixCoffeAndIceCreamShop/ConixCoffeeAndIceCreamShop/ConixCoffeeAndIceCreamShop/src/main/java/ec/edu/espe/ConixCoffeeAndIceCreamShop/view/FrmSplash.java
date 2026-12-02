@@ -1,8 +1,16 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
+/**
+ *
+ * @author Jesus Garcia, @ESPE
+ */
 public class FrmSplash extends javax.swing.JFrame {
 
     private static final int DELAY_MS = 30;
