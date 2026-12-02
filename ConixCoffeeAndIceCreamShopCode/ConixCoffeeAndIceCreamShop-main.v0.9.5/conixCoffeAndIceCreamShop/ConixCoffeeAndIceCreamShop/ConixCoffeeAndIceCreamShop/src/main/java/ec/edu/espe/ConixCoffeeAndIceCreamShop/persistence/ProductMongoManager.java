@@ -25,12 +25,10 @@ public class ProductMongoManager {
         return MongoConnection.getDatabase().getCollection("products");
     }
 
-    // CREATE
     public void createProduct(Product product) {
         getCollection().insertOne(toDocument(product));
     }
 
-    // READ
     public List<Product> readProducts() {
         List<Product> products = new ArrayList<>();
 
@@ -42,7 +40,6 @@ public class ProductMongoManager {
         return products;
     }
 
-    // UPDATE
     public boolean updateProduct(Product product) {
         return getCollection()
                 .replaceOne(Filters.eq("_id", product.getId()),
@@ -50,7 +47,6 @@ public class ProductMongoManager {
                 .getMatchedCount() > 0;
     }
 
-    // DELETE
     public boolean deleteProduct(int id) {
         return getCollection()
                 .deleteOne(Filters.eq("_id", id))
