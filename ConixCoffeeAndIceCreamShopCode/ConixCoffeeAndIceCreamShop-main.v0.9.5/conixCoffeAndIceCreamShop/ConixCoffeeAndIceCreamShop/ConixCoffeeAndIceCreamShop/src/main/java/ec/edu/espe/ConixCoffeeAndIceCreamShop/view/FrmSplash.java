@@ -4,6 +4,7 @@
  */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.controller.LoginController;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
@@ -153,7 +154,7 @@ public class FrmSplash extends javax.swing.JFrame {
     }//GEN-LAST:event_formWindowOpened
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new FrmSplash().start());
+        SwingUtilities.invokeLater(() -> new FrmSplash(() -> new LoginController(new FrmLogin()).start()).start());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
