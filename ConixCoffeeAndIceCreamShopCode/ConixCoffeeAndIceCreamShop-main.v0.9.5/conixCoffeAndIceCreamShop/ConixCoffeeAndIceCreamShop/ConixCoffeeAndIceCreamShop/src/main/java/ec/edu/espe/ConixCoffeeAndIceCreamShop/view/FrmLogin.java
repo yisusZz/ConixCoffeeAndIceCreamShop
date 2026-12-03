@@ -4,6 +4,7 @@
  */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.controller.LoginController;
 import java.awt.event.ActionListener;
 
 /**
@@ -182,7 +183,7 @@ public class FrmLogin extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(() -> new FrmLogin().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new LoginController(new FrmLogin()).start());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
