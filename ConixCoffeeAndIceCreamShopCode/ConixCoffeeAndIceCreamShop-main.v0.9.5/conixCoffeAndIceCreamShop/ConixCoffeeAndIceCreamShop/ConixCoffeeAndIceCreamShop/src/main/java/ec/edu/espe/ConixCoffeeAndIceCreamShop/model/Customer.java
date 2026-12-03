@@ -71,4 +71,7 @@ public class Customer {
     public Order getOrder() {
         return order;
     }
+    public boolean hasOrder() {
+    return order != null;
+    }
 }

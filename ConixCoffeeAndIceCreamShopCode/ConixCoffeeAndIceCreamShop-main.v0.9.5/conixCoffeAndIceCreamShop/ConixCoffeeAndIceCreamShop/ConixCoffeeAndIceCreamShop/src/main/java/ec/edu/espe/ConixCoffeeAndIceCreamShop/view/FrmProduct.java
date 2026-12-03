@@ -2,23 +2,105 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
+package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.controller.ProductController;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OtherProduct;
+import javax.swing.JOptionPane;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.IceCream;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Beverage;
 /**
  *
  * @author Aleandro Fuel
  */
+
 public class FrmProduct extends javax.swing.JFrame {
     
+    private final ProductController productController = new ProductController();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmProduct.class.getName());
 
     /**
      * Creates new form FrmProduct
      */
     public FrmProduct() {
-        initComponents();
+    initComponents();
+    configureProductTable();
+    loadProducts();
+    cmbProductType.addActionListener(e -> configureTypeFields());
+    configureTypeFields();
     }
+    private void clearFields() {
+        txtProductId.setText("");
+        txtProductName.setText("");
+        txtSellingPrice.setText("");
+        txtCost.setText("");
 
+        txtPortion.setText("");
+        txtExtrasCost.setText("");
+        txtFlavour.setText("");
+
+        cmbProductType.setSelectedIndex(0);
+        cmbSize.setSelectedIndex(0);
+        cmbTemperature.setSelectedIndex(0);
+
+        tblProducts.clearSelection();
+    }
+    
+    private void configureTypeFields() {
+        
+        String type = cmbProductType.getSelectedItem().toString();
+
+        boolean isIceCream = type.equals("ICECREAM");
+        boolean isBeverage = type.equals("BEVERAGE");
+
+        lblPortion.setVisible(isIceCream);
+        txtPortion.setVisible(isIceCream);
+
+        lblExtrasCost.setVisible(isIceCream);
+        txtExtrasCost.setVisible(isIceCream);
+
+        lblFlavour.setVisible(isIceCream);
+        txtFlavour.setVisible(isIceCream);
+
+        lblSize.setVisible(isBeverage);
+        cmbSize.setVisible(isBeverage);
+
+        lblTemperature.setVisible(isBeverage);
+        cmbTemperature.setVisible(isBeverage);
+    }
+    private void configureProductTable() {
+    DefaultTableModel model = new DefaultTableModel(
+            new Object[]{"ID", "Name", "Selling Price", "Cost", "Type"}, 0) {
+
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+
+    tblProducts.setModel(model);
+    }
+    private void loadProducts() {
+    DefaultTableModel model = (DefaultTableModel) tblProducts.getModel();
+
+    model.setRowCount(0);
+
+    List<Product> products = productController.getAllProducts();
+
+    for (Product product : products) {
+        model.addRow(new Object[]{
+            product.getId(),
+            product.getName(),
+            product.getSellingPrice(),
+            product.getCost(),
+            product.getClass().getSimpleName()
+            });
+        }
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -33,11 +115,41 @@ public class FrmProduct extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
+        lblProductId = new javax.swing.JLabel();
+        txtProductId = new javax.swing.JTextField();
+        lblProductName = new javax.swing.JLabel();
+        txtProductName = new javax.swing.JTextField();
+        lblSellingPrice = new javax.swing.JLabel();
+        txtSellingPrice = new javax.swing.JTextField();
+        lblCost = new javax.swing.JLabel();
+        txtCost = new javax.swing.JTextField();
+        lblProductType = new javax.swing.JLabel();
+        cmbProductType = new javax.swing.JComboBox<>();
         jPanel3 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
+        btnCreateProduct = new javax.swing.JButton();
+        btnSearchProduct = new javax.swing.JButton();
+        btnUpdateProduct = new javax.swing.JButton();
+        btnDeleteProduct = new javax.swing.JButton();
+        btnShowAllProducts = new javax.swing.JButton();
+        btnClearFields = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblProducts = new javax.swing.JTable();
+        jPanel6 = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        lblPortion = new javax.swing.JLabel();
+        lblExtrasCost = new javax.swing.JLabel();
+        lblFlavour = new javax.swing.JLabel();
+        lblSize = new javax.swing.JLabel();
+        lblTemperature = new javax.swing.JLabel();
+        txtPortion = new javax.swing.JTextField();
+        txtExtrasCost = new javax.swing.JTextField();
+        txtFlavour = new javax.swing.JTextField();
+        cmbSize = new javax.swing.JComboBox<>();
+        cmbTemperature = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -51,14 +163,14 @@ public class FrmProduct extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(128, 128, 128)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(143, 143, 143)
-                        .addComponent(jLabel1)))
-                .addContainerGap(144, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(444, 444, 444))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(430, 430, 430))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -72,7 +184,21 @@ public class FrmProduct extends javax.swing.JFrame {
 
         jLabel3.setText("Product Information");
 
-        jLabel4.setText("Product Type");
+        lblProductId.setText("Product ID");
+
+        txtProductId.addActionListener(this::txtProductIdActionPerformed);
+
+        lblProductName.setText("Product Name");
+
+        lblSellingPrice.setText("Selling Price");
+
+        txtSellingPrice.addActionListener(this::txtSellingPriceActionPerformed);
+
+        lblCost.setText("Cost");
+
+        lblProductType.setText("Product Type");
+
+        cmbProductType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ICECREAM", "BEVERAGE", "OTHER" }));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -81,20 +207,76 @@ public class FrmProduct extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                    .addComponent(lblSellingPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
+                                .addGroup(jPanel2Layout.createSequentialGroup()
+                                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(lblProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lblProductId)
+                                        .addComponent(lblCost, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGap(27, 27, 27)))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblProductType, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(25, 25, 25)))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbProductType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtCost, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtSellingPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtProductId, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(332, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 88, Short.MAX_VALUE)
-                .addComponent(jLabel4)
-                .addGap(32, 32, 32))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblProductId)
+                    .addComponent(txtProductId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblProductName)
+                    .addComponent(txtProductName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(13, 13, 13)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtSellingPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblSellingPrice))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtCost, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCost))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblProductType)
+                    .addComponent(cmbProductType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jLabel5.setText("Actions");
+
+        btnCreateProduct.setText("Create");
+        btnCreateProduct.addActionListener(this::btnCreateProductActionPerformed);
+
+        btnSearchProduct.setText("Search");
+        btnSearchProduct.addActionListener(this::btnSearchProductActionPerformed);
+
+        btnUpdateProduct.setText("Update");
+        btnUpdateProduct.addActionListener(this::btnUpdateProductActionPerformed);
+
+        btnDeleteProduct.setText("Delete");
+        btnDeleteProduct.addActionListener(this::btnDeleteProductActionPerformed);
+
+        btnShowAllProducts.setText("Show All");
+        btnShowAllProducts.addActionListener(this::btnShowAllProductsActionPerformed);
+
+        btnClearFields.setText("Clear");
+        btnClearFields.addActionListener(this::btnClearFieldsActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -102,34 +284,151 @@ public class FrmProduct extends javax.swing.JFrame {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(24, 24, 24)
-                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(7, 7, 7)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnCreateProduct, javax.swing.GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE)
+                            .addComponent(btnSearchProduct, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(45, 45, 45)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(btnDeleteProduct, javax.swing.GroupLayout.DEFAULT_SIZE, 92, Short.MAX_VALUE)
+                            .addComponent(btnUpdateProduct, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(50, 50, 50)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnShowAllProducts, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnClearFields, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap(81, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel5)
-                .addContainerGap(92, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnCreateProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnUpdateProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnShowAllProducts, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSearchProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDeleteProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnClearFields, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(65, 65, 65))
         );
 
-        jLabel6.setText("Products");
+        jLabel6.setText("Products list ");
+
+        tblProducts.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "ID", "Name", "Price", "Cost", "Type"
+            }
+        ));
+        jScrollPane1.setViewportView(tblProducts);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 453, Short.MAX_VALUE)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        jLabel7.setText("Beverage");
+
+        jLabel4.setText("Ice Cream");
+
+        lblPortion.setText("Portion");
+
+        lblExtrasCost.setText("Extras Cost");
+
+        lblFlavour.setText("Flavour");
+
+        lblSize.setText("Size");
+
+        lblTemperature.setText("Temperature");
+
+        cmbSize.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "S ", "M ", "L" }));
+
+        cmbTemperature.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Hot", "Cold" }));
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel6)
-                .addContainerGap(87, Short.MAX_VALUE))
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblFlavour, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblPortion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblExtrasCost, javax.swing.GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE))
+                    .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 53, Short.MAX_VALUE)
+                        .addComponent(lblSize, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(lblTemperature, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cmbTemperature, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbSize, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(txtPortion, javax.swing.GroupLayout.DEFAULT_SIZE, 91, Short.MAX_VALUE)
+                        .addComponent(txtExtrasCost)
+                        .addComponent(txtFlavour)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addComponent(jLabel4)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblPortion)
+                    .addComponent(txtPortion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblExtrasCost)
+                    .addComponent(txtExtrasCost, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblFlavour)
+                    .addComponent(txtFlavour, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jLabel7)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSize)
+                    .addComponent(cmbSize, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTemperature)
+                    .addComponent(cmbTemperature, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(46, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -138,12 +437,16 @@ public class FrmProduct extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -151,16 +454,300 @@ public class FrmProduct extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txtSellingPriceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSellingPriceActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSellingPriceActionPerformed
+
+    private void btnCreateProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateProductActionPerformed
+        // TODO add your handling code here:
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+            String name = txtProductName.getText().trim();
+            float sellingPrice = Float.parseFloat(txtSellingPrice.getText().trim());
+            float cost = Float.parseFloat(txtCost.getText().trim());
+
+            String type = cmbProductType.getSelectedItem().toString();
+
+            if (id <= 0 || name.isEmpty() || sellingPrice < 0 || cost < 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Please enter valid product information.");
+                return;
+            }
+
+            if (productController.findProductById(id) != null) {
+                JOptionPane.showMessageDialog(this,
+                        "A product with this ID already exists.");
+                return;
+            }
+
+            Product product;
+
+            switch (type) {
+                case "ICECREAM":
+                    int portion = Integer.parseInt(txtPortion.getText().trim());
+                    float extrasCost = Float.parseFloat(txtExtrasCost.getText().trim());
+                    String flavour = txtFlavour.getText().trim();
+
+                    if (portion <= 0 || extrasCost < 0 || flavour.isEmpty()) {
+                        JOptionPane.showMessageDialog(this,
+                                "Please enter valid ice cream details.");
+                        return;
+                    }
+
+                    product = new IceCream(
+                            portion, extrasCost, flavour,
+                            id, name, sellingPrice, cost);
+                    break;
+
+                case "BEVERAGE":
+                    char size = cmbSize.getSelectedItem().toString().charAt(0);
+                    boolean temperature = cmbTemperature.getSelectedItem()
+                            .toString().equals("Hot");
+
+                    product = new Beverage(
+                            size, temperature,
+                            id, name, sellingPrice, cost);
+                    break;
+
+                default:
+                    product = new OtherProduct(id, name, sellingPrice, cost);
+                    break;
+            }
+
+            productController.createProduct(product);
+
+            JOptionPane.showMessageDialog(this,
+                    "Product created successfully!");
+
+            loadProducts();
+            clearFields();
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter valid numeric values.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error creating product: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnCreateProductActionPerformed
+
+    private void btnSearchProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchProductActionPerformed
+        // TODO add your handling code here:
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+
+            Product product = productController.findProductById(id);
+
+            if (product == null) {
+                JOptionPane.showMessageDialog(this, "Product not found.");
+                return;
+            }
+
+            txtProductName.setText(product.getName());
+            txtSellingPrice.setText(String.valueOf(product.getSellingPrice()));
+            txtCost.setText(String.valueOf(product.getCost()));
+
+            if (product instanceof IceCream iceCream) {
+                cmbProductType.setSelectedItem("ICECREAM");
+
+                txtPortion.setText(String.valueOf(iceCream.getPortion()));
+                txtExtrasCost.setText(String.valueOf(iceCream.getExtrasCost()));
+                txtFlavour.setText(iceCream.getFlavour());
+
+            } else if (product instanceof Beverage beverage) {
+                cmbProductType.setSelectedItem("BEVERAGE");
+
+                cmbSize.setSelectedItem(String.valueOf(beverage.getSize()));
+
+                cmbTemperature.setSelectedItem(
+                        beverage.isTemperature() ? "Hot" : "Cold");
+
+            } else {
+                cmbProductType.setSelectedItem("OTHER");
+            }
+
+            configureTypeFields();
+
+            JOptionPane.showMessageDialog(this,
+                    "Product found successfully!");
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter a valid Product ID.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error searching product: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnSearchProductActionPerformed
+
+    private void btnUpdateProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateProductActionPerformed
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+            String name = txtProductName.getText().trim();
+            float sellingPrice = Float.parseFloat(txtSellingPrice.getText().trim());
+            float cost = Float.parseFloat(txtCost.getText().trim());
+
+            String type = cmbProductType.getSelectedItem().toString();
+
+            if (id <= 0 || name.isEmpty() || sellingPrice < 0 || cost < 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Please enter valid product information.");
+                return;
+            }
+
+            Product existingProduct = productController.findProductById(id);
+
+            if (existingProduct == null) {
+                JOptionPane.showMessageDialog(this, "Product not found.");
+                return;
+            }
+
+            Product updatedProduct;
+
+            switch (type) {
+                case "ICECREAM":
+                    int portion = Integer.parseInt(txtPortion.getText().trim());
+                    float extrasCost = Float.parseFloat(txtExtrasCost.getText().trim());
+                    String flavour = txtFlavour.getText().trim();
+
+                    if (portion <= 0 || extrasCost < 0 || flavour.isEmpty()) {
+                        JOptionPane.showMessageDialog(this,
+                                "Please enter valid ice cream details.");
+                        return;
+                    }
+
+                    updatedProduct = new IceCream(
+                            portion, extrasCost, flavour,
+                            id, name, sellingPrice, cost);
+                    break;
+
+                case "BEVERAGE":
+                    char size = cmbSize.getSelectedItem().toString().charAt(0);
+                    boolean temperature = cmbTemperature.getSelectedItem()
+                            .toString().equals("Hot");
+
+                    updatedProduct = new Beverage(
+                            size, temperature,
+                            id, name, sellingPrice, cost);
+                    break;
+
+                default:
+                    updatedProduct = new OtherProduct(
+                            id, name, sellingPrice, cost);
+                    break;
+            }
+
+            boolean updated = productController.updateProduct(updatedProduct);
+
+            if (updated) {
+                JOptionPane.showMessageDialog(this,
+                        "Product updated successfully!");
+                loadProducts();
+                clearFields();
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Product could not be updated.");
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter valid numeric values.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error updating product: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnUpdateProductActionPerformed
+
+    private void btnDeleteProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteProductActionPerformed
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+
+            if (id <= 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Please enter a valid Product ID.");
+                return;
+            }
+
+            Product product = productController.findProductById(id);
+
+            if (product == null) {
+                JOptionPane.showMessageDialog(this,
+                        "Product not found.");
+                return;
+            }
+
+            int confirmation = JOptionPane.showConfirmDialog(
+                    this,
+                    "Are you sure you want to delete this product?",
+                    "Confirm Deletion",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if (confirmation == JOptionPane.YES_OPTION) {
+
+                boolean deleted = productController.deleteProduct(id);
+
+                if (deleted) {
+                    JOptionPane.showMessageDialog(this,
+                            "Product deleted successfully!");
+
+                    loadProducts();
+
+                    txtProductId.setText("");
+                    txtProductName.setText("");
+                    txtSellingPrice.setText("");
+                    txtCost.setText("");
+
+                } else {
+                    JOptionPane.showMessageDialog(this,
+                            "Product could not be deleted.");
+                }
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter a valid Product ID.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error deleting product: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnDeleteProductActionPerformed
+
+    private void btnShowAllProductsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowAllProductsActionPerformed
+        // TODO add your handling code here:    
+    try {
+        loadProducts();
+
+        JOptionPane.showMessageDialog(this,
+                "Products loaded successfully!");
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+                "Error loading products: " + e.getMessage());
+            }
+    }//GEN-LAST:event_btnShowAllProductsActionPerformed
+
+    private void btnClearFieldsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearFieldsActionPerformed
+        // TODO add your handling code here:
+        clearFields();
+    }//GEN-LAST:event_btnClearFieldsActionPerformed
+
+    private void txtProductIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtProductIdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtProductIdActionPerformed
 
     /**
      * @param args the command line arguments
@@ -184,19 +771,53 @@ public class FrmProduct extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmProduct().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+    FrmProduct form = new FrmProduct();
+    form.setLocationRelativeTo(null);
+    form.setVisible(true);
+    });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnClearFields;
+    private javax.swing.JButton btnCreateProduct;
+    private javax.swing.JButton btnDeleteProduct;
+    private javax.swing.JButton btnSearchProduct;
+    private javax.swing.JButton btnShowAllProducts;
+    private javax.swing.JButton btnUpdateProduct;
+    private javax.swing.JComboBox<String> cmbProductType;
+    private javax.swing.JComboBox<String> cmbSize;
+    private javax.swing.JComboBox<String> cmbTemperature;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblCost;
+    private javax.swing.JLabel lblExtrasCost;
+    private javax.swing.JLabel lblFlavour;
+    private javax.swing.JLabel lblPortion;
+    private javax.swing.JLabel lblProductId;
+    private javax.swing.JLabel lblProductName;
+    private javax.swing.JLabel lblProductType;
+    private javax.swing.JLabel lblSellingPrice;
+    private javax.swing.JLabel lblSize;
+    private javax.swing.JLabel lblTemperature;
+    private javax.swing.JTable tblProducts;
+    private javax.swing.JTextField txtCost;
+    private javax.swing.JTextField txtExtrasCost;
+    private javax.swing.JTextField txtFlavour;
+    private javax.swing.JTextField txtPortion;
+    private javax.swing.JTextField txtProductId;
+    private javax.swing.JTextField txtProductName;
+    private javax.swing.JTextField txtSellingPrice;
     // End of variables declaration//GEN-END:variables
 }

@@ -14,12 +14,16 @@ public class Order {
 
     public Order() {
         this.orderDetails = new ArrayList<>();
+        this.discount = 0.0;
     }
+    public double applyDiscount() {
+    return discount;
+    }   
 
     public void addOrderDetail(OrderDetail orderDetail) {
         if (orderDetail == null) {
             throw new IllegalArgumentException(
-                    "El detalle del pedido no puede ser nulo."
+                    "El order detail cannot be null."
             );
         }
 
@@ -28,6 +32,15 @@ public class Order {
 
     public boolean removeOrderDetail(OrderDetail orderDetail) {
         return orderDetails.remove(orderDetail);
+    }
+
+    public void clearOrderDetails() {
+        orderDetails.clear();
+        discount = 0.0;
+    }
+
+    public boolean isEmpty() {
+        return orderDetails.isEmpty();
     }
 
     public double calculateOrderSubtotal() {
@@ -40,17 +53,33 @@ public class Order {
         return subtotal;
     }
 
+    public double calculateDiscount() {
+        return discount;
+    }
+
+    public double calculateSubtotalAfterDiscount() {
+        return Math.max(0.0, calculateOrderSubtotal() - discount);
+    }
+
+    public double addTaxTotal() {
+        if (tax == null) {
+            return 0.0;
+        }
+
+        return tax.calculateTax(calculateSubtotalAfterDiscount());
+    }
+
+    public double addPackagingTotalCost() {
+        if (packaging == null) {
+            return 0.0;
+        }
+
+        return packaging.calculateAdditionalPackagingCost();
+    }
+
     public double calculateOrderTotal() {
-        double subtotalAfterDiscount = Math.max(
-                0.0, calculateOrderSubtotal() - discount
-        );
-
-        double taxAmount = tax == null
-                ? 0.0
-                : tax.calculateTax(subtotalAfterDiscount);
-
-        return subtotalAfterDiscount
-                + taxAmount
+        return calculateSubtotalAfterDiscount()
+                + addTaxTotal()
                 + addPackagingTotalCost();
     }
 
@@ -62,30 +91,6 @@ public class Order {
         }
 
         return totalItems;
-    }
-
-    public double addTaxTotal() {
-        if (tax == null) {
-            return 0.0;
-        }
-
-        double taxableAmount = Math.max(
-                0.0, calculateOrderSubtotal() - discount
-        );
-
-        return tax.calculateTax(taxableAmount);
-    }
-
-    public double applyDiscount() {
-        return discount;
-    }
-
-    public double addPackagingTotalCost() {
-        if (packaging == null) {
-            return 0.0;
-        }
-
-        return packaging.calculateAdditionalPackagingCost();
     }
 
     public List<OrderDetail> getOrderDetails() {
@@ -101,7 +106,7 @@ public class Order {
                 || discount < 0
                 || discount > calculateOrderSubtotal()) {
             throw new IllegalArgumentException(
-                    "El descuento debe ser válido y estar entre cero y el subtotal."
+                    "Discount must be valid and cannot exceed the subtotal."
             );
         }
 
@@ -123,4 +128,5 @@ public class Order {
     public void setPackaging(Packaging packaging) {
         this.packaging = packaging;
     }
+
 }
