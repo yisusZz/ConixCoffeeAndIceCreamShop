@@ -96,7 +96,7 @@ public class FrmSplash extends javax.swing.JFrame {
 
         pnlTop.setBackground(new java.awt.Color(244, 166, 184));
         pnlTop.setPreferredSize(new java.awt.Dimension(0, 8));
-        pnlMain.add(pnlTop);
+        pnlMain.add(pnlTop, java.awt.BorderLayout.NORTH);
 
         pnlCenter.setOpaque(false);
         pnlCenter.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
@@ -106,7 +106,7 @@ public class FrmSplash extends javax.swing.JFrame {
         lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
         pnlCenter.add(lblLogo);
 
-        pnlMain.add(pnlCenter);
+        pnlMain.add(pnlCenter, java.awt.BorderLayout.CENTER);
 
         pnlFooter.setOpaque(false);
         pnlFooter.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 50, 20, 50));
@@ -125,7 +125,7 @@ public class FrmSplash extends javax.swing.JFrame {
         progressBar.setBackground(new java.awt.Color(250, 218, 221));
         progressBar.setForeground(new java.awt.Color(111, 78, 55));
         progressBar.setBorderPainted(false);
-        pnlBar.add(progressBar);
+        pnlBar.add(progressBar, java.awt.BorderLayout.CENTER);
 
         pnlFooter.add(pnlBar);
 
@@ -141,9 +141,9 @@ public class FrmSplash extends javax.swing.JFrame {
         lblVersion.setText("Versión 9.5");
         pnlFooter.add(lblVersion);
 
-        pnlMain.add(pnlFooter);
+        pnlMain.add(pnlFooter, java.awt.BorderLayout.SOUTH);
 
-        getContentPane().add(pnlMain);
+        getContentPane().add(pnlMain, java.awt.BorderLayout.CENTER);
 
         pack();
         setLocationRelativeTo(null);
