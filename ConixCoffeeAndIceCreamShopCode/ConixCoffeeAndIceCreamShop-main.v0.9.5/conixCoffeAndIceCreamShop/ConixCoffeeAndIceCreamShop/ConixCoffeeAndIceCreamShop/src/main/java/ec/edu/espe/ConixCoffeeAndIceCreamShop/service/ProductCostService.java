@@ -7,10 +7,10 @@ package ec.edu.espe.ConixCoffeeAndIceCreamShop.service;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Ingredient;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Recipe;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.RecipeItem;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.IngredientMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.RecipeMongoManager;
-import java.util.Map;
 
 /**
  *
@@ -50,18 +50,18 @@ public class ProductCostService {
 
         double total = 0;
 
-        for (Map.Entry<Integer, Double> entry
-                : recipe.getQuantities().entrySet()) {
-            Ingredient ingredient =
-                    ingredientManager.findIngredientById(entry.getKey());
+        for (RecipeItem item : recipe.getItems()) {
+            Ingredient ingredient = ingredientManager
+                    .findIngredientById(item.getIngredientId());
 
             if (ingredient == null) {
                 throw new IllegalStateException(
-                        "No existe el ingrediente con id " + entry.getKey() + "."
+                        "No existe el ingrediente con id "
+                        + item.getIngredientId() + "."
                 );
             }
 
-            total += entry.getValue() * ingredient.getUnitCost();
+            total += item.getQuantity() * ingredient.getUnitCost();
         }
 
         return total;

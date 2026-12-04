@@ -4,9 +4,7 @@
  */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.model;
 
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.ArrayList;
 
 /**
  *
@@ -15,43 +13,53 @@ import java.util.Map;
 public class Recipe {
 
     private int productId;
-    private final Map<Integer, Double> quantities = new LinkedHashMap<>();
+    private final ArrayList<RecipeItem> items = new ArrayList<>();
 
     public Recipe(int productId) {
         setProductId(productId);
     }
 
     public void addIngredient(int ingredientId, double quantity) {
-        if (ingredientId <= 0) {
-            throw new IllegalArgumentException(
-                    "El id del ingrediente debe ser mayor que cero."
-            );
-        }
+        RecipeItem existing = findItem(ingredientId);
 
-        if (Double.isNaN(quantity) || Double.isInfinite(quantity)
-                || quantity <= 0) {
-            throw new IllegalArgumentException(
-                    "La cantidad del ingrediente debe ser mayor que cero."
-            );
+        if (existing != null) {
+            existing.setQuantity(quantity);
+        } else {
+            items.add(new RecipeItem(ingredientId, quantity));
         }
-
-        quantities.put(ingredientId, quantity);
     }
 
     public boolean removeIngredient(int ingredientId) {
-        return quantities.remove(ingredientId) != null;
+        RecipeItem existing = findItem(ingredientId);
+
+        if (existing == null) {
+            return false;
+        }
+
+        items.remove(existing);
+        return true;
     }
 
     public boolean hasIngredient(int ingredientId) {
-        return quantities.containsKey(ingredientId);
+        return findItem(ingredientId) != null;
     }
 
     public boolean isEmpty() {
-        return quantities.isEmpty();
+        return items.isEmpty();
     }
 
-    public Map<Integer, Double> getQuantities() {
-        return Collections.unmodifiableMap(quantities);
+    public ArrayList<RecipeItem> getItems() {
+        return new ArrayList<>(items);
+    }
+
+    private RecipeItem findItem(int ingredientId) {
+        for (RecipeItem item : items) {
+            if (item.getIngredientId() == ingredientId) {
+                return item;
+            }
+        }
+
+        return null;
     }
 
     public int getProductId() {

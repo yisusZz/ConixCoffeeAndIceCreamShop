@@ -9,9 +9,9 @@ import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.ReplaceOptions;
 import com.mongodb.client.model.Sorts;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Recipe;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.RecipeItem;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import org.bson.Document;
 
 /**
@@ -63,10 +63,9 @@ public class RecipeMongoManager {
     private Document toDocument(Recipe recipe) {
         List<Document> items = new ArrayList<>();
 
-        for (Map.Entry<Integer, Double> entry
-                : recipe.getQuantities().entrySet()) {
-            items.add(new Document("ingredientId", entry.getKey())
-                    .append("quantity", entry.getValue()));
+        for (RecipeItem item : recipe.getItems()) {
+            items.add(new Document("ingredientId", item.getIngredientId())
+                    .append("quantity", item.getQuantity()));
         }
 
         return new Document("_id", recipe.getProductId())
