@@ -1,7 +1,7 @@
 -------------------------------------------------------------------------------
 Test set: ec.edu.espe.ConixCoffeeAndIcecreamShop.model.ProductTest
 -------------------------------------------------------------------------------
-Tests run: 12, Failures: 8, Errors: 0, Skipped: 0, Time elapsed: 0.021 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.ProductTest
+Tests run: 12, Failures: 8, Errors: 0, Skipped: 0, Time elapsed: 0.029 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.ProductTest
 ec.edu.espe.ConixCoffeeAndIcecreamShop.model.ProductTest.testGetId -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
@@ -24,7 +24,7 @@ org.opentest4j.AssertionFailedError: The test case is a prototype.
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.ProductTest.testToString -- Time elapsed: 0.003 s <<< FAILURE!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.ProductTest.testToString -- Time elapsed: 0.004 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <> but was: <Product{name=, sellingPrice=0.0}>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)

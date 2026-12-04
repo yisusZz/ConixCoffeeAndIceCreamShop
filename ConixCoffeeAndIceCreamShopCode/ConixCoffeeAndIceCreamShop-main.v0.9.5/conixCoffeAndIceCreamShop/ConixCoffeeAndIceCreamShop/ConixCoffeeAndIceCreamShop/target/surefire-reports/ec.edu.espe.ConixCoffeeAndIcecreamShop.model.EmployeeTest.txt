@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: ec.edu.espe.ConixCoffeeAndIcecreamShop.model.EmployeeTest
 -------------------------------------------------------------------------------
-Tests run: 10, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.037 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.EmployeeTest
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.EmployeeTest.testSetEmployeeUsernameWithBlankValue -- Time elapsed: 0.002 s <<< ERROR!
+Tests run: 10, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.035 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.EmployeeTest
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.EmployeeTest.testSetEmployeeUsernameWithBlankValue -- Time elapsed: 0.003 s <<< ERROR!
 java.lang.IllegalArgumentException: El nombre de usuario no puede estar vacío.
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Employee.setUsername(Employee.java:38)
 	at ec.edu.espe.ConixCoffeeAndIcecreamShop.model.EmployeeTest.testSetEmployeeUsernameWithBlankValue(EmployeeTest.java:119)

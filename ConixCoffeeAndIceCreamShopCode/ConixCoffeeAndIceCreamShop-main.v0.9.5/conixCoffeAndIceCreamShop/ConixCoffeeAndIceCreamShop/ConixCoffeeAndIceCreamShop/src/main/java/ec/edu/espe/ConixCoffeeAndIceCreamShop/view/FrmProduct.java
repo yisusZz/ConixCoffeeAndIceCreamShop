@@ -7,11 +7,11 @@ package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.controller.ProductController;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
-import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OtherProduct;
 import javax.swing.JOptionPane;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.IceCream;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Beverage;
+
 /**
  *
  * @author Aleandro Fuel
@@ -48,7 +48,215 @@ public class FrmProduct extends javax.swing.JFrame {
 
         tblProducts.clearSelection();
     }
+
+    private void createProduct() {
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+            String name = txtProductName.getText().trim();
+            float sellingPrice = Float.parseFloat(txtSellingPrice.getText().trim());
+            float cost = Float.parseFloat(txtCost.getText().trim());
+
+            String type = cmbProductType.getSelectedItem().toString();
+
+            int portion = 0;
+            float extrasCost = 0;
+            String flavour = "";
+            char size = 'S';
+            boolean temperature = false;
+
+            if (type.equals("ICECREAM")) {
+                portion = Integer.parseInt(txtPortion.getText().trim());
+                extrasCost = Float.parseFloat(txtExtrasCost.getText().trim());
+                flavour = txtFlavour.getText().trim();
+            }
+
+            if (type.equals("BEVERAGE")) {
+                size = cmbSize.getSelectedItem().toString().charAt(0);
+                temperature = cmbTemperature.getSelectedItem()
+                        .toString().equals("Hot");
+            }
+
+            productController.createProduct(
+                    id, name, sellingPrice, cost, type,
+                    portion, extrasCost, flavour, size, temperature
+            );
+
+            JOptionPane.showMessageDialog(this,
+                    "Product created successfully!");
+
+            loadProducts();
+            clearFields();
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter valid numeric values.");
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error creating product: " + e.getMessage());
+        }
+    }
     
+    private void searchProduct() {
+        try {
+            int id = Integer.parseInt(txtProductId.getText().trim());
+
+            Product product = productController.findProductById(id);
+
+            if (product == null) {
+                JOptionPane.showMessageDialog(this, "Product not found.");
+                return;
+            }
+
+            displayProduct(product);
+
+            JOptionPane.showMessageDialog(this,
+                    "Product found successfully!");
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter a valid Product ID.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error searching product: " + e.getMessage());
+        }
+    }
+    
+    private void displayProduct(Product product) {
+        txtProductName.setText(product.getName());
+        txtSellingPrice.setText(String.valueOf(product.getSellingPrice()));
+        txtCost.setText(String.valueOf(product.getCost()));
+
+        if (product instanceof IceCream iceCream) {
+            cmbProductType.setSelectedItem("ICECREAM");
+
+            txtPortion.setText(String.valueOf(iceCream.getPortion()));
+            txtExtrasCost.setText(String.valueOf(iceCream.getExtrasCost()));
+            txtFlavour.setText(iceCream.getFlavour());
+
+        } else if (product instanceof Beverage beverage) {
+            cmbProductType.setSelectedItem("BEVERAGE");
+
+            cmbSize.setSelectedItem(String.valueOf(beverage.getSize()));
+
+            cmbTemperature.setSelectedItem(
+                    beverage.isTemperature() ? "Hot" : "Cold"
+            );
+
+        } else {
+            cmbProductType.setSelectedItem("OTHER");
+        }
+
+        configureTypeFields();
+    }
+    private void updateProduct() {
+    try {
+        int id = Integer.parseInt(txtProductId.getText().trim());
+        String name = txtProductName.getText().trim();
+        float sellingPrice = Float.parseFloat(txtSellingPrice.getText().trim());
+        float cost = Float.parseFloat(txtCost.getText().trim());
+
+        String type = cmbProductType.getSelectedItem().toString();
+
+        int portion = 0;
+        float extrasCost = 0;
+        String flavour = "";
+        char size = 'S';
+        boolean temperature = false;
+
+        if (type.equals("ICECREAM")) {
+            portion = Integer.parseInt(txtPortion.getText().trim());
+            extrasCost = Float.parseFloat(txtExtrasCost.getText().trim());
+            flavour = txtFlavour.getText().trim();
+        }
+
+        if (type.equals("BEVERAGE")) {
+            size = cmbSize.getSelectedItem().toString().charAt(0);
+            temperature = cmbTemperature.getSelectedItem()
+                    .toString().equals("Hot");
+        }
+
+        boolean updated = productController.updateProduct(
+                id, name, sellingPrice, cost, type,
+                portion, extrasCost, flavour, size, temperature
+        );
+
+        if (updated) {
+            JOptionPane.showMessageDialog(this,
+                    "Product updated successfully!");
+            loadProducts();
+            clearFields();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Product not found or could not be updated.");
+        }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter valid numeric values.");
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error updating product: " + e.getMessage());
+        }
+    }
+    private void deleteProduct() {
+    try {
+        int id = Integer.parseInt(txtProductId.getText().trim());
+
+        Product product = productController.findProductById(id);
+
+        if (product == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Product not found.");
+            return;
+        }
+
+        int confirmation = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to delete this product?",
+                "Confirm Deletion",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirmation == JOptionPane.YES_OPTION) {
+            boolean deleted = productController.deleteProduct(id);
+
+            if (deleted) {
+                JOptionPane.showMessageDialog(this,
+                        "Product deleted successfully!");
+
+                loadProducts();
+                clearFields();
+
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Product could not be deleted.");
+            }
+        }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter a valid Product ID.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error deleting product: " + e.getMessage());
+        }
+    }
+    private void showAllProducts() {
+    try {
+        loadProducts();
+
+        JOptionPane.showMessageDialog(this,
+                "Products loaded successfully!");
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error loading products: " + e.getMessage());
+        }
+    }
     private void configureTypeFields() {
         
         String type = cmbProductType.getSelectedItem().toString();
@@ -470,274 +678,25 @@ public class FrmProduct extends javax.swing.JFrame {
     private void txtSellingPriceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSellingPriceActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtSellingPriceActionPerformed
-
+    
     private void btnCreateProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateProductActionPerformed
-        // TODO add your handling code here:
-        try {
-            int id = Integer.parseInt(txtProductId.getText().trim());
-            String name = txtProductName.getText().trim();
-            float sellingPrice = Float.parseFloat(txtSellingPrice.getText().trim());
-            float cost = Float.parseFloat(txtCost.getText().trim());
-
-            String type = cmbProductType.getSelectedItem().toString();
-
-            if (id <= 0 || name.isEmpty() || sellingPrice < 0 || cost < 0) {
-                JOptionPane.showMessageDialog(this,
-                        "Please enter valid product information.");
-                return;
-            }
-
-            if (productController.findProductById(id) != null) {
-                JOptionPane.showMessageDialog(this,
-                        "A product with this ID already exists.");
-                return;
-            }
-
-            Product product;
-
-            switch (type) {
-                case "ICECREAM":
-                    int portion = Integer.parseInt(txtPortion.getText().trim());
-                    float extrasCost = Float.parseFloat(txtExtrasCost.getText().trim());
-                    String flavour = txtFlavour.getText().trim();
-
-                    if (portion <= 0 || extrasCost < 0 || flavour.isEmpty()) {
-                        JOptionPane.showMessageDialog(this,
-                                "Please enter valid ice cream details.");
-                        return;
-                    }
-
-                    product = new IceCream(
-                            portion, extrasCost, flavour,
-                            id, name, sellingPrice, cost);
-                    break;
-
-                case "BEVERAGE":
-                    char size = cmbSize.getSelectedItem().toString().charAt(0);
-                    boolean temperature = cmbTemperature.getSelectedItem()
-                            .toString().equals("Hot");
-
-                    product = new Beverage(
-                            size, temperature,
-                            id, name, sellingPrice, cost);
-                    break;
-
-                default:
-                    product = new OtherProduct(id, name, sellingPrice, cost);
-                    break;
-            }
-
-            productController.createProduct(product);
-
-            JOptionPane.showMessageDialog(this,
-                    "Product created successfully!");
-
-            loadProducts();
-            clearFields();
-
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Please enter valid numeric values.");
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this,
-                    "Error creating product: " + e.getMessage());
-        }
+        createProduct();
     }//GEN-LAST:event_btnCreateProductActionPerformed
 
     private void btnSearchProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchProductActionPerformed
-        // TODO add your handling code here:
-        try {
-            int id = Integer.parseInt(txtProductId.getText().trim());
-
-            Product product = productController.findProductById(id);
-
-            if (product == null) {
-                JOptionPane.showMessageDialog(this, "Product not found.");
-                return;
-            }
-
-            txtProductName.setText(product.getName());
-            txtSellingPrice.setText(String.valueOf(product.getSellingPrice()));
-            txtCost.setText(String.valueOf(product.getCost()));
-
-            if (product instanceof IceCream iceCream) {
-                cmbProductType.setSelectedItem("ICECREAM");
-
-                txtPortion.setText(String.valueOf(iceCream.getPortion()));
-                txtExtrasCost.setText(String.valueOf(iceCream.getExtrasCost()));
-                txtFlavour.setText(iceCream.getFlavour());
-
-            } else if (product instanceof Beverage beverage) {
-                cmbProductType.setSelectedItem("BEVERAGE");
-
-                cmbSize.setSelectedItem(String.valueOf(beverage.getSize()));
-
-                cmbTemperature.setSelectedItem(
-                        beverage.isTemperature() ? "Hot" : "Cold");
-
-            } else {
-                cmbProductType.setSelectedItem("OTHER");
-            }
-
-            configureTypeFields();
-
-            JOptionPane.showMessageDialog(this,
-                    "Product found successfully!");
-
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Please enter a valid Product ID.");
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this,
-                    "Error searching product: " + e.getMessage());
-        }
+        searchProduct();
     }//GEN-LAST:event_btnSearchProductActionPerformed
 
     private void btnUpdateProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateProductActionPerformed
-        try {
-            int id = Integer.parseInt(txtProductId.getText().trim());
-            String name = txtProductName.getText().trim();
-            float sellingPrice = Float.parseFloat(txtSellingPrice.getText().trim());
-            float cost = Float.parseFloat(txtCost.getText().trim());
-
-            String type = cmbProductType.getSelectedItem().toString();
-
-            if (id <= 0 || name.isEmpty() || sellingPrice < 0 || cost < 0) {
-                JOptionPane.showMessageDialog(this,
-                        "Please enter valid product information.");
-                return;
-            }
-
-            Product existingProduct = productController.findProductById(id);
-
-            if (existingProduct == null) {
-                JOptionPane.showMessageDialog(this, "Product not found.");
-                return;
-            }
-
-            Product updatedProduct;
-
-            switch (type) {
-                case "ICECREAM":
-                    int portion = Integer.parseInt(txtPortion.getText().trim());
-                    float extrasCost = Float.parseFloat(txtExtrasCost.getText().trim());
-                    String flavour = txtFlavour.getText().trim();
-
-                    if (portion <= 0 || extrasCost < 0 || flavour.isEmpty()) {
-                        JOptionPane.showMessageDialog(this,
-                                "Please enter valid ice cream details.");
-                        return;
-                    }
-
-                    updatedProduct = new IceCream(
-                            portion, extrasCost, flavour,
-                            id, name, sellingPrice, cost);
-                    break;
-
-                case "BEVERAGE":
-                    char size = cmbSize.getSelectedItem().toString().charAt(0);
-                    boolean temperature = cmbTemperature.getSelectedItem()
-                            .toString().equals("Hot");
-
-                    updatedProduct = new Beverage(
-                            size, temperature,
-                            id, name, sellingPrice, cost);
-                    break;
-
-                default:
-                    updatedProduct = new OtherProduct(
-                            id, name, sellingPrice, cost);
-                    break;
-            }
-
-            boolean updated = productController.updateProduct(updatedProduct);
-
-            if (updated) {
-                JOptionPane.showMessageDialog(this,
-                        "Product updated successfully!");
-                loadProducts();
-                clearFields();
-            } else {
-                JOptionPane.showMessageDialog(this,
-                        "Product could not be updated.");
-            }
-
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Please enter valid numeric values.");
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this,
-                    "Error updating product: " + e.getMessage());
-        }
+        updateProduct();
     }//GEN-LAST:event_btnUpdateProductActionPerformed
 
     private void btnDeleteProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteProductActionPerformed
-        try {
-            int id = Integer.parseInt(txtProductId.getText().trim());
-
-            if (id <= 0) {
-                JOptionPane.showMessageDialog(this,
-                        "Please enter a valid Product ID.");
-                return;
-            }
-
-            Product product = productController.findProductById(id);
-
-            if (product == null) {
-                JOptionPane.showMessageDialog(this,
-                        "Product not found.");
-                return;
-            }
-
-            int confirmation = JOptionPane.showConfirmDialog(
-                    this,
-                    "Are you sure you want to delete this product?",
-                    "Confirm Deletion",
-                    JOptionPane.YES_NO_OPTION
-            );
-
-            if (confirmation == JOptionPane.YES_OPTION) {
-
-                boolean deleted = productController.deleteProduct(id);
-
-                if (deleted) {
-                    JOptionPane.showMessageDialog(this,
-                            "Product deleted successfully!");
-
-                    loadProducts();
-
-                    txtProductId.setText("");
-                    txtProductName.setText("");
-                    txtSellingPrice.setText("");
-                    txtCost.setText("");
-
-                } else {
-                    JOptionPane.showMessageDialog(this,
-                            "Product could not be deleted.");
-                }
-            }
-
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Please enter a valid Product ID.");
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this,
-                    "Error deleting product: " + e.getMessage());
-        }
+         deleteProduct();
     }//GEN-LAST:event_btnDeleteProductActionPerformed
 
     private void btnShowAllProductsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowAllProductsActionPerformed
-        // TODO add your handling code here:    
-    try {
-        loadProducts();
-
-        JOptionPane.showMessageDialog(this,
-                "Products loaded successfully!");
-
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(this,
-                "Error loading products: " + e.getMessage());
-            }
+        showAllProducts();
     }//GEN-LAST:event_btnShowAllProductsActionPerformed
 
     private void btnClearFieldsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearFieldsActionPerformed

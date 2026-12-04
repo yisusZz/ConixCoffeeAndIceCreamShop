@@ -10,7 +10,7 @@ public class OrderDetail {
     private double discountPercentage;
 
     public OrderDetail(Product product, int quantity, float unitPrice,
-            float subTotal, double discountPercentage) {
+        double discountPercentage) {
         setProduct(product);
         setQuantity(quantity);
         setUnitPrice(unitPrice);
@@ -19,9 +19,8 @@ public class OrderDetail {
     }
 
     public OrderDetail(Product product, int quantity, float unitPrice) {
-        this(product, quantity, unitPrice, 0.0f, 0.0);
+        this(product, quantity, unitPrice, 0.0);
     }
-
     public Product getProduct() {
         return product;
     }

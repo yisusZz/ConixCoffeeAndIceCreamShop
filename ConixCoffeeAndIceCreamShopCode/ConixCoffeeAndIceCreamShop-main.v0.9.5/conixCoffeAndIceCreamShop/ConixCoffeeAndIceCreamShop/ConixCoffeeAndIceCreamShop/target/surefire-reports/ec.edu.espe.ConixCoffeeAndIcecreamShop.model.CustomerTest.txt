@@ -1,7 +1,7 @@
 -------------------------------------------------------------------------------
 Test set: ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest
 -------------------------------------------------------------------------------
-Tests run: 10, Failures: 0, Errors: 6, Skipped: 0, Time elapsed: 0.038 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest
+Tests run: 10, Failures: 0, Errors: 6, Skipped: 0, Time elapsed: 0.035 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest
 ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest.testSetNameWithNull -- Time elapsed: 0.004 s <<< ERROR!
 java.lang.IllegalArgumentException: El nombre del cliente no puede estar vacío.
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer.setName(Customer.java:34)
@@ -18,7 +18,7 @@ java.lang.IllegalArgumentException: El número de teléfono no tiene un formato 
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest.testCustomerConstructorWithInvalidEmail -- Time elapsed: 0.002 s <<< ERROR!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest.testCustomerConstructorWithInvalidEmail -- Time elapsed: 0.001 s <<< ERROR!
 java.lang.IllegalArgumentException: El correo electrónico no tiene un formato válido.
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer.setEmail(Customer.java:63)
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer.<init>(Customer.java:14)
@@ -36,7 +36,7 @@ java.lang.IllegalArgumentException: El número de teléfono no tiene un formato 
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest.testSetNameWithEmptyValue -- Time elapsed: 0.002 s <<< ERROR!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest.testSetNameWithEmptyValue -- Time elapsed: 0.001 s <<< ERROR!
 java.lang.IllegalArgumentException: El nombre del cliente no puede estar vacío.
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer.setName(Customer.java:34)
 	at ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest.testSetNameWithEmptyValue(CustomerTest.java:81)
@@ -44,7 +44,7 @@ java.lang.IllegalArgumentException: El nombre del cliente no puede estar vacío.
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest.testCustomerConstructorWithEmptyName -- Time elapsed: 0.002 s <<< ERROR!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.CustomerTest.testCustomerConstructorWithEmptyName -- Time elapsed: 0.001 s <<< ERROR!
 java.lang.IllegalArgumentException: El nombre del cliente no puede estar vacío.
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer.setName(Customer.java:34)
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer.<init>(Customer.java:12)
