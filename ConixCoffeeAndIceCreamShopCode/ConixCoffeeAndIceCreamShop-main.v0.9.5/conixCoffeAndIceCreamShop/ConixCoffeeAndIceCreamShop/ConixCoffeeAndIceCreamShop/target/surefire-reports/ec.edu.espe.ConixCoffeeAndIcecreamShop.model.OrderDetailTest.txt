@@ -1,15 +1,15 @@
 -------------------------------------------------------------------------------
 Test set: ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest
 -------------------------------------------------------------------------------
-Tests run: 13, Failures: 3, Errors: 10, Skipped: 0, Time elapsed: 0.047 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testSetDiscountPercentage -- Time elapsed: 0.008 s <<< ERROR!
+Tests run: 13, Failures: 3, Errors: 10, Skipped: 0, Time elapsed: 0.049 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testSetDiscountPercentage -- Time elapsed: 0.004 s <<< ERROR!
 java.lang.NullPointerException: Cannot invoke "ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OrderDetail.setDiscountPercentage(double)" because "instance" is null
 	at ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testSetDiscountPercentage(OrderDetailTest.java:172)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testCalculateSubtotal -- Time elapsed: 0.006 s <<< FAILURE!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testCalculateSubtotal -- Time elapsed: 0.005 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <7.5> but was: <0.0>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -29,7 +29,7 @@ java.lang.NullPointerException: Cannot invoke "ec.edu.espe.ConixCoffeeAndIceCrea
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testGetSubTotal -- Time elapsed: 0.001 s <<< ERROR!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testGetSubTotal -- Time elapsed: 0.002 s <<< ERROR!
 java.lang.NullPointerException: Cannot invoke "ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OrderDetail.getSubTotal()" because "instance" is null
 	at ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testGetSubTotal(OrderDetailTest.java:131)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
@@ -43,21 +43,21 @@ java.lang.NullPointerException: Cannot invoke "ec.edu.espe.ConixCoffeeAndIceCrea
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testSetQuantity -- Time elapsed: 0.001 s <<< ERROR!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testSetQuantity -- Time elapsed: 0.002 s <<< ERROR!
 java.lang.NullPointerException: Cannot invoke "ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OrderDetail.setQuantity(int)" because "instance" is null
 	at ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testSetQuantity(OrderDetailTest.java:91)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testGetDiscountPercentage -- Time elapsed: 0.002 s <<< ERROR!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testGetDiscountPercentage -- Time elapsed: 0.001 s <<< ERROR!
 java.lang.NullPointerException: Cannot invoke "ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OrderDetail.getDiscountPercentage()" because "instance" is null
 	at ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testGetDiscountPercentage(OrderDetailTest.java:158)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testGetQuantity -- Time elapsed: 0.001 s <<< ERROR!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testGetQuantity -- Time elapsed: 0.003 s <<< ERROR!
 java.lang.NullPointerException: Cannot invoke "ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OrderDetail.getQuantity()" because "instance" is null
 	at ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testGetQuantity(OrderDetailTest.java:77)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
@@ -91,7 +91,7 @@ java.lang.NullPointerException: Cannot invoke "ec.edu.espe.ConixCoffeeAndIceCrea
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testCalculateTotal -- Time elapsed: 0.002 s <<< FAILURE!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testCalculateTotal -- Time elapsed: 0.003 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <4.0> but was: <40.0>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -104,7 +104,7 @@ org.opentest4j.AssertionFailedError: expected: <4.0> but was: <40.0>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testSetUnitPrice -- Time elapsed: 0.001 s <<< ERROR!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testSetUnitPrice -- Time elapsed: 0.002 s <<< ERROR!
 java.lang.NullPointerException: Cannot invoke "ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OrderDetail.setUnitPrice(float)" because "instance" is null
 	at ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OrderDetailTest.testSetUnitPrice(OrderDetailTest.java:118)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:583)

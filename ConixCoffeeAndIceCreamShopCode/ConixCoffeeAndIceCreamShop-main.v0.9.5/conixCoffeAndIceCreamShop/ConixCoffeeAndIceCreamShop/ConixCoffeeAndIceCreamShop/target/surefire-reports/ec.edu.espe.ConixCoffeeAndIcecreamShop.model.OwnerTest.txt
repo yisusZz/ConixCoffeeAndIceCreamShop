@@ -1,7 +1,7 @@
 -------------------------------------------------------------------------------
 Test set: ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OwnerTest
 -------------------------------------------------------------------------------
-Tests run: 10, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.025 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OwnerTest
+Tests run: 10, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.022 s <<< FAILURE! -- in ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OwnerTest
 ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OwnerTest.testCreateOwnerWithBlankUsername -- Time elapsed: 0.001 s <<< ERROR!
 java.lang.IllegalArgumentException: El nombre de usuario no puede estar vacío.
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Owner.setUsername(Owner.java:30)
@@ -11,7 +11,7 @@ java.lang.IllegalArgumentException: El nombre de usuario no puede estar vacío.
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
 
-ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OwnerTest.testCreateOwnerWithNullPassword -- Time elapsed: 0.001 s <<< ERROR!
+ec.edu.espe.ConixCoffeeAndIcecreamShop.model.OwnerTest.testCreateOwnerWithNullPassword -- Time elapsed: 0.002 s <<< ERROR!
 java.lang.IllegalArgumentException: La contraseña no puede estar vacía.
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Owner.setPassword(Owner.java:44)
 	at ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Owner.<init>(Owner.java:11)

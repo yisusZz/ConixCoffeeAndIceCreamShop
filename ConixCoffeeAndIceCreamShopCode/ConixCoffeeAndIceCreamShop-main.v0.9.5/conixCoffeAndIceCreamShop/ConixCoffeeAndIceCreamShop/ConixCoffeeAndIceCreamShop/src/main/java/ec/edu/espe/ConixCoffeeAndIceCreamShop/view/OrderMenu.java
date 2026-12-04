@@ -197,7 +197,7 @@ public class OrderMenu {
 
         System.out.printf(
                 "General discount: $%.2f%n",
-                order.applyDiscount()
+                order.calculateDiscount()
         );
 
         System.out.printf("Tax: $%.2f%n", order.addTaxTotal());

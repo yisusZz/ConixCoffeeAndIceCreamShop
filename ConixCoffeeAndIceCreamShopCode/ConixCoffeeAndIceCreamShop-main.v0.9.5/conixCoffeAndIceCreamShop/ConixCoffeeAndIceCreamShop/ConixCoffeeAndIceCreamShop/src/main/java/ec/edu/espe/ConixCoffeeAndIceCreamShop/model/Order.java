@@ -16,9 +16,7 @@ public class Order {
         this.orderDetails = new ArrayList<>();
         this.discount = 0.0;
     }
-    public double applyDiscount() {
-    return discount;
-    }   
+    
 
     public void addOrderDetail(OrderDetail orderDetail) {
         if (orderDetail == null) {

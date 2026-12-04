@@ -83,35 +83,45 @@ public class ProductMongoManager {
             document.append("type", "BEVERAGE")
                     .append("size", String.valueOf(beverage.getSize()))
                     .append("temperature", beverage.isTemperature());
-        } else {
-            document.append("type", "PRODUCT");
+        } else if (product instanceof OtherProduct) {
+            document.append("type", "OTHER");
         }
 
         return document;
     }
 
     private Product toProduct(Document document) {
-        int id = document.get("_id", Number.class).intValue();
-        String name = document.getString("name");
-        float price = document.get("sellingPrice", Number.class).floatValue();
-        float cost = document.get("cost", Number.class).floatValue();
+    int id = document.get("_id", Number.class).intValue();
+    String name = document.getString("name");
+    float price = document.get("sellingPrice", Number.class).floatValue();
+    float cost = document.get("cost", Number.class).floatValue();
 
-        return switch (document.getString("type")) {
-            case "ICECREAM" -> new IceCream(
-                    document.get("portion", Number.class).intValue(),
-                    document.get("extrasCost", Number.class).floatValue(),
-                    document.getString("flavour"),
-                    id, name, price, cost);
-            case "BEVERAGE" -> new Beverage(
-                    document.getString("size").charAt(0),
-                    document.getBoolean("temperature"),
-                    id, name, price, cost);
-            default -> new OtherProduct(id, name, price, cost);
+    return switch (document.getString("type")) {
+        case "ICECREAM" -> new IceCream(
+                document.get("portion", Number.class).intValue(),
+                document.get("extrasCost", Number.class).floatValue(),
+                document.getString("flavour"),
+                id, name, price, cost
+            );
+
+        case "BEVERAGE" -> new Beverage(
+                document.getString("size").charAt(0),
+                document.getBoolean("temperature"),
+                id, name, price, cost
+            );
+
+        case "OTHER", "PRODUCT" -> new OtherProduct(
+                id, name, price, cost
+        );
+
+        default -> throw new IllegalArgumentException(
+                "Unknown product type in database."
+            );
         };
     }
 
     
     private double toDouble(float value) {
-        return Double.parseDouble(Float.toString(value));
+        return value;
     }
 }
