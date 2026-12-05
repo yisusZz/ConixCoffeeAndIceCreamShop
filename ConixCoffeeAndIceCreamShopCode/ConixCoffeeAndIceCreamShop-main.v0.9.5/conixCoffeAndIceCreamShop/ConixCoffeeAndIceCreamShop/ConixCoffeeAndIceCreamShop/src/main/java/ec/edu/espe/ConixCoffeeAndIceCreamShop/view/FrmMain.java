@@ -19,6 +19,46 @@ public class FrmMain extends javax.swing.JFrame {
         initComponents();
     }
 
+    public javax.swing.JMenuItem getMniPrint() {
+        return mniPrint;
+    }
+
+    public javax.swing.JMenuItem getMniLogout() {
+        return mniLogout;
+    }
+
+    public javax.swing.JMenuItem getMniExit() {
+        return mniExit;
+    }
+
+    public javax.swing.JMenuItem getMniProducts() {
+        return mniProducts;
+    }
+
+    public javax.swing.JMenuItem getMniRecipes() {
+        return mniRecipes;
+    }
+
+    public javax.swing.JMenuItem getMniNewOrder() {
+        return mniNewOrder;
+    }
+
+    public javax.swing.JMenuItem getMniOrders() {
+        return mniOrders;
+    }
+
+    public javax.swing.JMenuItem getMniCustomers() {
+        return mniCustomers;
+    }
+
+    public javax.swing.JMenuItem getMniEmployees() {
+        return mniEmployees;
+    }
+
+    public javax.swing.JMenuItem getMniAdministration() {
+        return mniAdministration;
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,20 +68,73 @@ public class FrmMain extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        menuBar = new javax.swing.JMenuBar();
+        mnuFile = new javax.swing.JMenu();
+        mniPrint = new javax.swing.JMenuItem();
+        sepFile = new javax.swing.JPopupMenu.Separator();
+        mniLogout = new javax.swing.JMenuItem();
+        mniExit = new javax.swing.JMenuItem();
+        mnuManage = new javax.swing.JMenu();
+        mniProducts = new javax.swing.JMenuItem();
+        mniRecipes = new javax.swing.JMenuItem();
+        mniNewOrder = new javax.swing.JMenuItem();
+        mniOrders = new javax.swing.JMenuItem();
+        mniCustomers = new javax.swing.JMenuItem();
+        mniEmployees = new javax.swing.JMenuItem();
+        mniAdministration = new javax.swing.JMenuItem();
+        lblWelcome = new javax.swing.JLabel();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Conix Coffee and Ice Cream Shop - Menú principal");
+
+        mnuFile.setText("Archivo");
+
+        mniPrint.setText("Imprimir...");
+        mnuFile.add(mniPrint);
+        mnuFile.add(sepFile);
+
+        mniLogout.setText("Cerrar sesión");
+        mnuFile.add(mniLogout);
+
+        mniExit.setText("Salir");
+        mnuFile.add(mniExit);
+
+        menuBar.add(mnuFile);
+
+        mnuManage.setText("Gestión");
+
+        mniProducts.setText("Productos");
+        mnuManage.add(mniProducts);
+
+        mniRecipes.setText("Recetas y costos");
+        mnuManage.add(mniRecipes);
+
+        mniNewOrder.setText("Nuevo pedido");
+        mnuManage.add(mniNewOrder);
+
+        mniOrders.setText("Pedidos");
+        mnuManage.add(mniOrders);
+
+        mniCustomers.setText("Clientes");
+        mnuManage.add(mniCustomers);
+
+        mniEmployees.setText("Empleados");
+        mnuManage.add(mniEmployees);
+
+        mniAdministration.setText("Administración");
+        mnuManage.add(mniAdministration);
+
+        menuBar.add(mnuManage);
+
+        setJMenuBar(menuBar);
+
+        lblWelcome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblWelcome.setText("Bienvenido a Conix Coffee and Ice Cream Shop");
+        lblWelcome.setPreferredSize(new java.awt.Dimension(640, 360));
+        getContentPane().add(lblWelcome, java.awt.BorderLayout.CENTER);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     /**
@@ -70,5 +163,20 @@ public class FrmMain extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel lblWelcome;
+    private javax.swing.JMenuBar menuBar;
+    private javax.swing.JMenuItem mniAdministration;
+    private javax.swing.JMenuItem mniCustomers;
+    private javax.swing.JMenuItem mniEmployees;
+    private javax.swing.JMenuItem mniExit;
+    private javax.swing.JMenuItem mniLogout;
+    private javax.swing.JMenuItem mniNewOrder;
+    private javax.swing.JMenuItem mniOrders;
+    private javax.swing.JMenuItem mniPrint;
+    private javax.swing.JMenuItem mniProducts;
+    private javax.swing.JMenuItem mniRecipes;
+    private javax.swing.JMenu mnuFile;
+    private javax.swing.JMenu mnuManage;
+    private javax.swing.JPopupMenu.Separator sepFile;
     // End of variables declaration//GEN-END:variables
 }

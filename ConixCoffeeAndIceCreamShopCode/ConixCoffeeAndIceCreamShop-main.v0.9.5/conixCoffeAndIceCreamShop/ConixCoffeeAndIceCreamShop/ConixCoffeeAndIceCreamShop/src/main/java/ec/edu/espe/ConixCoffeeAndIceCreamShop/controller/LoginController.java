@@ -69,6 +69,6 @@ public class LoginController {
 
     private void openMain() {
         view.dispose();
-        new FrmMain().setVisible(true);
+        new MainController(new FrmMain()).start();
     }
 }
