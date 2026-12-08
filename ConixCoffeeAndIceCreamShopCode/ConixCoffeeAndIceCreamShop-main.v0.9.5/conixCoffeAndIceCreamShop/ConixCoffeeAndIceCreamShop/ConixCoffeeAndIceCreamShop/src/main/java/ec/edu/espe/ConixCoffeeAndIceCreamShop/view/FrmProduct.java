@@ -28,6 +28,7 @@ public class FrmProduct extends javax.swing.JFrame {
     public FrmProduct() {
     initComponents();
     configureProductTable();
+    applyTheme();
     loadProducts();
     cmbProductType.addActionListener(e -> configureTypeFields());
     configureTypeFields();
@@ -309,6 +310,158 @@ public class FrmProduct extends javax.swing.JFrame {
         }
     }
     
+
+    // ------------------------------------------------------------------
+    // Paleta de colores (misma familia que FrmLogin / FrmSplash)
+    // ------------------------------------------------------------------
+    private static final java.awt.Color COLOR_BG        = new java.awt.Color(255, 245, 240); // crema
+    private static final java.awt.Color COLOR_PANEL     = new java.awt.Color(250, 218, 221); // rosa claro
+    private static final java.awt.Color COLOR_ACCENT    = new java.awt.Color(244, 166, 184); // rosa
+    private static final java.awt.Color COLOR_ACCENT_DK = new java.awt.Color(217, 119, 143); // rosa fuerte
+    private static final java.awt.Color COLOR_COFFEE    = new java.awt.Color(111, 78, 55);   // cafe
+    private static final java.awt.Color COLOR_COFFEE_DK = new java.awt.Color(62, 36, 24);    // cafe oscuro
+    private static final java.awt.Color COLOR_DANGER    = new java.awt.Color(176, 58, 72);   // rojo frambuesa
+    private static final java.awt.Color COLOR_TEXT_LIGHT = new java.awt.Color(255, 245, 240);
+
+    private void applyTheme() {
+        getContentPane().setBackground(COLOR_BG);
+
+        // Encabezado
+        jPanel1.setBackground(COLOR_COFFEE);
+        jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 20));
+        jLabel1.setForeground(COLOR_TEXT_LIGHT);
+        jLabel2.setForeground(COLOR_PANEL);
+
+        // Paneles de contenido
+        javax.swing.JPanel[] panels = {jPanel2, jPanel3, jPanel4, jPanel6};
+        for (javax.swing.JPanel p : panels) {
+            p.setOpaque(true);
+            p.setBackground(COLOR_PANEL);
+            p.setBorder(javax.swing.BorderFactory.createLineBorder(COLOR_ACCENT_DK, 1));
+        }
+
+        // Titulos de seccion
+        javax.swing.JLabel[] titles = {jLabel3, jLabel5, jLabel6, jLabel4, jLabel7};
+        for (javax.swing.JLabel l : titles) {
+            l.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+            l.setForeground(COLOR_COFFEE);
+        }
+
+        // Etiquetas de campos
+        javax.swing.JLabel[] labels = {lblProductId, lblProductName, lblSellingPrice, lblCost,
+            lblProductType, lblPortion, lblExtrasCost, lblFlavour, lblSize, lblTemperature};
+        for (javax.swing.JLabel l : labels) {
+            l.setForeground(COLOR_COFFEE_DK);
+        }
+
+        // Campos de texto
+        javax.swing.JTextField[] fields = {txtProductId, txtProductName, txtSellingPrice, txtCost,
+            txtPortion, txtExtrasCost, txtFlavour};
+        for (javax.swing.JTextField f : fields) {
+            f.setBackground(java.awt.Color.WHITE);
+            f.setForeground(COLOR_COFFEE_DK);
+            f.setCaretColor(COLOR_COFFEE);
+            f.setSelectionColor(COLOR_ACCENT);
+            f.setSelectedTextColor(COLOR_COFFEE_DK);
+            f.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                    javax.swing.BorderFactory.createLineBorder(COLOR_ACCENT_DK, 1),
+                    javax.swing.BorderFactory.createEmptyBorder(2, 6, 2, 6)));
+        }
+
+        // Listas desplegables
+        javax.swing.JComboBox<?>[] combos = {cmbProductType, cmbSize, cmbTemperature};
+        for (javax.swing.JComboBox<?> c : combos) {
+            c.setBackground(java.awt.Color.WHITE);
+            c.setForeground(COLOR_COFFEE_DK);
+        }
+
+        // Botones (cada uno con su color)
+        styleButton(btnCreateProduct,   COLOR_COFFEE,    COLOR_TEXT_LIGHT);
+        styleButton(btnSearchProduct,   COLOR_ACCENT,    COLOR_COFFEE_DK);
+        styleButton(btnUpdateProduct,   COLOR_ACCENT_DK, COLOR_TEXT_LIGHT);
+        styleButton(btnDeleteProduct,   COLOR_DANGER,    COLOR_TEXT_LIGHT);
+        styleButton(btnShowAllProducts, COLOR_COFFEE_DK, COLOR_TEXT_LIGHT);
+        styleButton(btnClearFields,     COLOR_PANEL,     COLOR_COFFEE_DK);
+
+        styleTable();
+    }
+
+    /** Pinta un boton con color plano y efecto hover (funciona igual con Nimbus). */
+    private void styleButton(javax.swing.JButton button, java.awt.Color bg, java.awt.Color fg) {
+        button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
+        button.setFocusPainted(false);
+        button.setBackground(bg);
+        button.setForeground(fg);
+        button.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+        button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        button.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(COLOR_COFFEE, 1),
+                javax.swing.BorderFactory.createEmptyBorder(6, 12, 6, 12)));
+
+        final java.awt.Color hover = bg.darker();
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                button.setBackground(hover);
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                button.setBackground(bg);
+            }
+        });
+    }
+
+    /** Colores de la tabla: encabezado cafe, filas alternadas y seleccion rosa. */
+    private void styleTable() {
+        tblProducts.setRowHeight(24);
+        tblProducts.setShowGrid(true);
+        tblProducts.setGridColor(COLOR_PANEL);
+        tblProducts.setSelectionBackground(COLOR_ACCENT);
+        tblProducts.setSelectionForeground(COLOR_COFFEE_DK);
+        tblProducts.setForeground(COLOR_COFFEE_DK);
+        tblProducts.setBackground(COLOR_BG);
+        jScrollPane1.getViewport().setBackground(COLOR_BG);
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(COLOR_ACCENT_DK, 1));
+
+        javax.swing.table.DefaultTableCellRenderer rowRenderer = new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                if (isSelected) {
+                    setBackground(COLOR_ACCENT);
+                    setForeground(COLOR_COFFEE_DK);
+                } else {
+                    setBackground(row % 2 == 0 ? COLOR_BG : COLOR_PANEL);
+                    setForeground(COLOR_COFFEE_DK);
+                }
+                setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 6, 0, 6));
+                return this;
+            }
+        };
+        tblProducts.setDefaultRenderer(Object.class, rowRenderer);
+        tblProducts.setDefaultRenderer(Number.class, rowRenderer);
+
+        javax.swing.table.DefaultTableCellRenderer headerRenderer = new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                setBackground(COLOR_COFFEE);
+                setForeground(COLOR_TEXT_LIGHT);
+                setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+                setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 1, COLOR_ACCENT_DK));
+                return this;
+            }
+        };
+        tblProducts.getTableHeader().setDefaultRenderer(headerRenderer);
+        tblProducts.getTableHeader().setReorderingAllowed(false);
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -360,6 +513,7 @@ public class FrmProduct extends javax.swing.JFrame {
         cmbTemperature = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(255, 245, 240));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setText("Product Management");
@@ -371,14 +525,11 @@ public class FrmProduct extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(444, 444, 444))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(430, 430, 430))))
+                .addGap(248, 248, 248)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -437,7 +588,7 @@ public class FrmProduct extends javax.swing.JFrame {
                             .addComponent(txtSellingPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtProductId, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(332, Short.MAX_VALUE))
+                .addContainerGap(65, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -507,7 +658,7 @@ public class FrmProduct extends javax.swing.JFrame {
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btnShowAllProducts, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnClearFields, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                .addContainerGap(81, Short.MAX_VALUE))
+                .addContainerGap(55, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -520,7 +671,7 @@ public class FrmProduct extends javax.swing.JFrame {
                         .addComponent(btnCreateProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(btnUpdateProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(btnShowAllProducts, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSearchProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnDeleteProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -549,19 +700,19 @@ public class FrmProduct extends javax.swing.JFrame {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 453, Short.MAX_VALUE)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addGap(0, 20, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 410, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap(7, Short.MAX_VALUE)
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -636,25 +787,26 @@ public class FrmProduct extends javax.swing.JFrame {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTemperature)
                     .addComponent(cmbTemperature, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(46, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -662,14 +814,14 @@ public class FrmProduct extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
         pack();
