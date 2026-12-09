@@ -8,6 +8,7 @@ import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Beverage;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.IceCream;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OtherProduct;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmSplash;
 
 import java.util.ArrayList;
 
@@ -37,7 +38,7 @@ public class ConixCoffeeAndIceCreamShop {
         menuList.add(new OtherProduct(12, "Topping de Chips de Chocolate", 0.50f, 0.15f));
         menuList.add(new OtherProduct(13, "Salsa Extra de Chocolate", 0.40f, 0.10f));
         menuList.add(new OtherProduct(14, "Cono de Galleta Extra", 0.60f, 0.20f));
-        
-      
+
+        FrmSplash.main(args);
     }
 }

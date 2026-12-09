@@ -14,7 +14,7 @@ import javax.swing.Timer;
  */
 public class FrmSplash extends javax.swing.JFrame {
 
-    private static final int DELAY_MS = 30;
+    private static final int DELAY_MS = 50;
     private static final int MAX_PROGRESS = 100;
 
     private final Runnable onFinish;
