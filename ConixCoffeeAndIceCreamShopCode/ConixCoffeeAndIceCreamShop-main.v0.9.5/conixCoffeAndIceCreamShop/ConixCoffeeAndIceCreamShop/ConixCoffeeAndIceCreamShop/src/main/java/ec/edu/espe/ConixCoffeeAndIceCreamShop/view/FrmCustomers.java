@@ -4,19 +4,108 @@
  */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
+import java.awt.event.ActionListener;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.table.TableModel;
+
 /**
  *
  * @author Aleandro Fuel
  */
 public class FrmCustomers extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCustomers.class.getName());
 
     /**
-     * Creates new form FrmCustomer
+     * Creates new form FrmCustomers
      */
     public FrmCustomers() {
         initComponents();
+    }
+
+    public void setSearchListener(ActionListener listener) {
+        btnSearch.addActionListener(listener);
+        txtSearch.addActionListener(listener);
+    }
+
+    public void setShowAllListener(ActionListener listener) {
+        btnShowAll.addActionListener(listener);
+    }
+
+    public void setAddListener(ActionListener listener) {
+        btnAdd.addActionListener(listener);
+    }
+
+    public void setUpdateListener(ActionListener listener) {
+        btnUpdate.addActionListener(listener);
+    }
+
+    public void setDeleteListener(ActionListener listener) {
+        btnDelete.addActionListener(listener);
+    }
+
+    public void setClearListener(ActionListener listener) {
+        btnClear.addActionListener(listener);
+    }
+
+    public void setTableSelectionListener(ListSelectionListener listener) {
+        tblCustomers.getSelectionModel().addListSelectionListener(listener);
+    }
+
+    public String getSearchText() {
+        return txtSearch.getText();
+    }
+
+    public String getNameText() {
+        return txtName.getText();
+    }
+
+    public String getPhoneText() {
+        return txtPhone.getText();
+    }
+
+    public String getEmailText() {
+        return txtEmail.getText();
+    }
+
+    public void setSearchText(String text) {
+        txtSearch.setText(text);
+    }
+
+    public void setNameText(String text) {
+        txtName.setText(text);
+    }
+
+    public void setPhoneText(String text) {
+        txtPhone.setText(text);
+    }
+
+    public void setEmailText(String text) {
+        txtEmail.setText(text);
+    }
+
+    public void clearForm() {
+        txtName.setText("");
+        txtPhone.setText("");
+        txtEmail.setText("");
+        tblCustomers.clearSelection();
+    }
+
+    public int getSelectedRow() {
+        return tblCustomers.getSelectedRow();
+    }
+
+    public void setTableModel(TableModel model) {
+        tblCustomers.setModel(model);
+    }
+
+    public void showMessage(String message) {
+        lblMessage.setText(message);
+    }
+
+    public void adjustSize() {
+        pack();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -28,21 +117,123 @@ public class FrmCustomers extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        pnlTop = new javax.swing.JPanel();
+        lblSearch = new javax.swing.JLabel();
+        txtSearch = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        btnShowAll = new javax.swing.JButton();
+        scrCustomers = new javax.swing.JScrollPane();
+        tblCustomers = new javax.swing.JTable();
+        pnlBottom = new javax.swing.JPanel();
+        pnlForm = new javax.swing.JPanel();
+        lblName = new javax.swing.JLabel();
+        txtName = new javax.swing.JTextField();
+        lblPhone = new javax.swing.JLabel();
+        txtPhone = new javax.swing.JTextField();
+        lblEmail = new javax.swing.JLabel();
+        txtEmail = new javax.swing.JTextField();
+        pnlFooter = new javax.swing.JPanel();
+        lblMessage = new javax.swing.JLabel();
+        pnlButtons = new javax.swing.JPanel();
+        btnAdd = new javax.swing.JButton();
+        btnUpdate = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        btnClear = new javax.swing.JButton();
+        btnClose = new javax.swing.JButton();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Clientes");
+
+        pnlTop.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblSearch.setText("Buscar:");
+        pnlTop.add(lblSearch);
+
+        txtSearch.setColumns(20);
+        pnlTop.add(txtSearch);
+
+        btnSearch.setText("Buscar");
+        pnlTop.add(btnSearch);
+
+        btnShowAll.setText("Mostrar todos");
+        pnlTop.add(btnShowAll);
+
+        getContentPane().add(pnlTop, java.awt.BorderLayout.NORTH);
+
+        tblCustomers.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+
+            }
+        ));
+        tblCustomers.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scrCustomers.setPreferredSize(new java.awt.Dimension(680, 260));
+        scrCustomers.setViewportView(tblCustomers);
+
+        getContentPane().add(scrCustomers, java.awt.BorderLayout.CENTER);
+
+        pnlBottom.setLayout(new java.awt.GridLayout(2, 1));
+
+        pnlForm.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblName.setText("Nombre:");
+        pnlForm.add(lblName);
+
+        txtName.setColumns(14);
+        pnlForm.add(txtName);
+
+        lblPhone.setText("Teléfono:");
+        pnlForm.add(lblPhone);
+
+        txtPhone.setColumns(10);
+        pnlForm.add(txtPhone);
+
+        lblEmail.setText("Correo:");
+        pnlForm.add(lblEmail);
+
+        txtEmail.setColumns(16);
+        pnlForm.add(txtEmail);
+
+        pnlBottom.add(pnlForm);
+
+        pnlFooter.setLayout(new java.awt.BorderLayout());
+
+        lblMessage.setText(" ");
+        pnlFooter.add(lblMessage, java.awt.BorderLayout.CENTER);
+
+        pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnAdd.setText("Agregar");
+        pnlButtons.add(btnAdd);
+
+        btnUpdate.setText("Actualizar");
+        pnlButtons.add(btnUpdate);
+
+        btnDelete.setText("Eliminar");
+        pnlButtons.add(btnDelete);
+
+        btnClear.setText("Limpiar");
+        pnlButtons.add(btnClear);
+
+        btnClose.setText("Cerrar");
+        btnClose.addActionListener(this::btnCloseActionPerformed);
+        pnlButtons.add(btnClose);
+
+        pnlFooter.add(pnlButtons, java.awt.BorderLayout.EAST);
+
+        pnlBottom.add(pnlFooter);
+
+        getContentPane().add(pnlBottom, java.awt.BorderLayout.SOUTH);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCloseActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCloseActionPerformed
 
     /**
      * @param args the command line arguments
@@ -51,7 +242,7 @@ public class FrmCustomers extends javax.swing.JFrame {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -70,5 +261,28 @@ public class FrmCustomers extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnClose;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnShowAll;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblMessage;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblPhone;
+    private javax.swing.JLabel lblSearch;
+    private javax.swing.JPanel pnlBottom;
+    private javax.swing.JPanel pnlButtons;
+    private javax.swing.JPanel pnlFooter;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JPanel pnlTop;
+    private javax.swing.JScrollPane scrCustomers;
+    private javax.swing.JTable tblCustomers;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtPhone;
+    private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
 }
