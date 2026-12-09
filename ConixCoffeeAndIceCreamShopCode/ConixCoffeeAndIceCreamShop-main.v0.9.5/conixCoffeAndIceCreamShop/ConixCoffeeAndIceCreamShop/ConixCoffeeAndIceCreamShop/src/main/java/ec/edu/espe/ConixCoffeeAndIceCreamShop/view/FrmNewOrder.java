@@ -34,6 +34,10 @@ public class FrmNewOrder extends javax.swing.JFrame {
         btnCalculate.addActionListener(listener);
     }
 
+    public void setSaveListener(ActionListener listener) {
+        btnSave.addActionListener(listener);
+    }
+
     public void setNewOrderListener(ActionListener listener) {
         btnNewOrder.addActionListener(listener);
     }
@@ -111,6 +115,7 @@ public class FrmNewOrder extends javax.swing.JFrame {
         pnlFooter = new javax.swing.JPanel();
         lblMessage = new javax.swing.JLabel();
         pnlButtons = new javax.swing.JPanel();
+        btnSave = new javax.swing.JButton();
         btnNewOrder = new javax.swing.JButton();
         btnClose = new javax.swing.JButton();
 
@@ -189,6 +194,9 @@ public class FrmNewOrder extends javax.swing.JFrame {
 
         pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
+        btnSave.setText("Guardar pedido");
+        pnlButtons.add(btnSave);
+
         btnNewOrder.setText("Nuevo pedido");
         pnlButtons.add(btnNewOrder);
 
@@ -223,6 +231,7 @@ public class FrmNewOrder extends javax.swing.JFrame {
     private javax.swing.JButton btnClose;
     private javax.swing.JButton btnNewOrder;
     private javax.swing.JButton btnRemove;
+    private javax.swing.JButton btnSave;
     private javax.swing.JComboBox<String> cmbProduct;
     private javax.swing.JLabel lblMessage;
     private javax.swing.JLabel lblProduct;

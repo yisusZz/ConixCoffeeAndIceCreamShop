@@ -177,6 +177,11 @@
                 <Property name="alignment" type="int" value="2"/>
               </Layout>
               <SubComponents>
+                <Component class="javax.swing.JButton" name="btnSave">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Guardar pedido"/>
+                  </Properties>
+                </Component>
                 <Component class="javax.swing.JButton" name="btnNewOrder">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Nuevo pedido"/>
