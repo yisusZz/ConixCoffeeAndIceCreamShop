@@ -32,8 +32,7 @@ public class MainController {
                 event -> new FrmProduct().setVisible(true));
         this.view.getMniRecipes().addActionListener(event -> openRecipes());
         this.view.getMniNewOrder().addActionListener(event -> openNewOrder());
-        this.view.getMniOrders().addActionListener(
-                event -> new FrmOrders().setVisible(true));
+        this.view.getMniOrders().addActionListener(event -> openOrders());
         this.view.getMniCustomers().addActionListener(event -> openCustomers());
         this.view.getMniEmployees().addActionListener(
                 event -> new FrmEmployees().setVisible(true));
@@ -55,6 +54,10 @@ public class MainController {
 
     private void openRecipes() {
         new RecipesController(new FrmRecipes()).start();
+    }
+
+    private void openOrders() {
+        new OrdersController(new FrmOrders()).start();
     }
 
     private void openCustomers() {
