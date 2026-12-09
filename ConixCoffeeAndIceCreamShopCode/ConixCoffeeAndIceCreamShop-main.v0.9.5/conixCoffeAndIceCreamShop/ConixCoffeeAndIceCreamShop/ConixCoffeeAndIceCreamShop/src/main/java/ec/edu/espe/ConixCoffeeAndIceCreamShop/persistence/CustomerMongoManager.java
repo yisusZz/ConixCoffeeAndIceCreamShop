@@ -8,13 +8,14 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Sorts;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.bson.Document;
 
 /**
  *
- * @author Jesus Garcia, @ESPE
+ * @author Aleandro Fuel
  */
 public class CustomerMongoManager {
 
@@ -27,6 +28,7 @@ public class CustomerMongoManager {
     }
 
     public List<Customer> readCustomers() {
+        seedFromJsonIfEmpty();
         List<Customer> customers = new ArrayList<>();
 
         for (Document document : getCollection().find()
@@ -37,7 +39,7 @@ public class CustomerMongoManager {
         return customers;
     }
 
-    public Customer findByEmail(String email) {
+    public Customer findCustomerByEmail(String email) {
         Document document = getCollection()
                 .find(Filters.eq("email", email))
                 .first();
@@ -49,7 +51,15 @@ public class CustomerMongoManager {
         return toCustomer(document);
     }
 
-    public boolean deleteByEmail(String email) {
+    public boolean updateCustomer(String originalEmail, Customer customer) {
+        return getCollection()
+                .updateOne(
+                        Filters.eq("email", originalEmail),
+                        new Document("$set", toDocument(customer)))
+                .getMatchedCount() > 0;
+    }
+
+    public boolean deleteCustomer(String email) {
         return getCollection()
                 .deleteOne(Filters.eq("email", email))
                 .getDeletedCount() > 0;
@@ -59,6 +69,20 @@ public class CustomerMongoManager {
         return getCollection().countDocuments();
     }
 
+    private void seedFromJsonIfEmpty() {
+        if (getCollection().countDocuments() > 0) {
+            return;
+        }
+
+        try {
+            List<Customer> jsonCustomers = new CustomerJsonManager().loadCustomers();
+            for (Customer customer : jsonCustomers) {
+                createCustomer(customer);
+            }
+        } catch (IOException ignored) {
+        }
+    }
+
     private Document toDocument(Customer customer) {
         return new Document("name", customer.getName())
                 .append("phone", customer.getPhone())
@@ -66,8 +90,10 @@ public class CustomerMongoManager {
     }
 
     private Customer toCustomer(Document document) {
-        return new Customer(document.getString("name"),
+        return new Customer(
+                document.getString("name"),
                 document.getString("phone"),
-                document.getString("email"));
+                document.getString("email")
+        );
     }
 }
