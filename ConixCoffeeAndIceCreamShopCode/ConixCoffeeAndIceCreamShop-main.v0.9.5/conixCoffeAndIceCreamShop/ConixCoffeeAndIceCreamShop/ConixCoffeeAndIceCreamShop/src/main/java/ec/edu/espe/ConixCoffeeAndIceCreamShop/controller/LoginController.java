@@ -6,6 +6,7 @@ package ec.edu.espe.ConixCoffeeAndIceCreamShop.controller;
 
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.User;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.UserMongoManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.service.DataSeeder;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmLogin;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmMain;
 import javax.swing.SwingWorker;
@@ -18,10 +19,12 @@ public class LoginController {
 
     private final FrmLogin view;
     private final UserMongoManager userManager;
+    private final DataSeeder dataSeeder;
 
     public LoginController(FrmLogin view) {
         this.view = view;
         this.userManager = new UserMongoManager();
+        this.dataSeeder = new DataSeeder();
         this.view.setLoginListener(event -> login());
     }
 
@@ -39,6 +42,12 @@ public class LoginController {
             @Override
             protected User doInBackground() {
                 userManager.createDefaultUsersIfEmpty();
+                try {
+                    dataSeeder.seedIfEmpty();
+                } catch (RuntimeException e) {
+                    System.err.println("No se pudieron crear los datos iniciales: "
+                            + e.getMessage());
+                }
 
                 User user = userManager.findByUsername(username);
 

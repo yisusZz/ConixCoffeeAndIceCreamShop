@@ -7,6 +7,7 @@ package ec.edu.espe.ConixCoffeeAndIceCreamShop.controller;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Order;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OrderDetail;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.OrderMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.service.OrderService;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmNewOrder;
@@ -23,6 +24,7 @@ public class NewOrderController {
 
     private final FrmNewOrder view;
     private final ProductMongoManager productManager;
+    private final OrderMongoManager orderManager;
     private final OrderService orderService;
 
     private List<Product> products = new ArrayList<>();
@@ -31,10 +33,12 @@ public class NewOrderController {
     public NewOrderController(FrmNewOrder view) {
         this.view = view;
         this.productManager = new ProductMongoManager();
+        this.orderManager = new OrderMongoManager();
         this.orderService = new OrderService();
         this.view.setAddListener(event -> addProduct());
         this.view.setRemoveListener(event -> removeProduct());
         this.view.setCalculateListener(event -> calculateTotals());
+        this.view.setSaveListener(event -> saveOrder());
         this.view.setNewOrderListener(event -> newOrder());
     }
 
@@ -167,6 +171,40 @@ public class NewOrderController {
         if (refresh()) {
             view.showMessage("Total calculado.");
         }
+    }
+
+    private void saveOrder() {
+        if (order.isEmpty()) {
+            view.showMessage("Agregue al menos un producto al pedido.");
+            return;
+        }
+
+        if (!refresh()) {
+            return;
+        }
+
+        Order orderToSave = order;
+        view.showMessage("Guardando pedido...");
+
+        new SwingWorker<Integer, Void>() {
+            @Override
+            protected Integer doInBackground() {
+                return orderManager.saveOrder(orderToSave);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    int id = get();
+                    order = new Order();
+                    view.resetQuantity();
+                    refresh();
+                    view.showMessage("Pedido " + id + " guardado.");
+                } catch (Exception e) {
+                    view.showMessage("No se pudo guardar el pedido.");
+                }
+            }
+        }.execute();
     }
 
     private void newOrder() {

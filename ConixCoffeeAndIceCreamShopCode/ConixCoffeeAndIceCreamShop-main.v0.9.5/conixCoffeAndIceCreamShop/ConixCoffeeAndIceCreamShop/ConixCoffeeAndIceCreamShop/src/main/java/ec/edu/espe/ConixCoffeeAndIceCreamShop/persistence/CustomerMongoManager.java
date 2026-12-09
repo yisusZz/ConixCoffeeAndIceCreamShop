@@ -65,6 +65,10 @@ public class CustomerMongoManager {
                 .getDeletedCount() > 0;
     }
 
+    public long countCustomers() {
+        return getCollection().countDocuments();
+    }
+
     private void seedFromJsonIfEmpty() {
         if (getCollection().countDocuments() > 0) {
             return;
