@@ -4,6 +4,9 @@
  */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
+import java.awt.event.ActionListener;
+import javax.swing.table.TableModel;
+
 /**
  *
  * @author Aleandro Fuel
@@ -19,6 +22,18 @@ public class FrmAdministration extends javax.swing.JFrame {
         initComponents();
     }
 
+    public void setRefreshListener(ActionListener listener) {
+        btnRefresh.addActionListener(listener);
+    }
+
+    public void setCollectionsModel(TableModel model) {
+        tblCollections.setModel(model);
+    }
+
+    public void showMessage(String message) {
+        lblMessage.setText(message);
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,47 +43,82 @@ public class FrmAdministration extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        pnlTop = new javax.swing.JPanel();
+        lblTitle = new javax.swing.JLabel();
+        scrCollections = new javax.swing.JScrollPane();
+        tblCollections = new javax.swing.JTable();
+        pnlBottom = new javax.swing.JPanel();
+        lblMessage = new javax.swing.JLabel();
+        pnlButtons = new javax.swing.JPanel();
+        btnRefresh = new javax.swing.JButton();
+        btnClose = new javax.swing.JButton();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Administración");
+
+        pnlTop.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblTitle.setText("Colecciones de la base de datos");
+        lblTitle.setFont(new java.awt.Font("Dialog", 1, 14));
+        pnlTop.add(lblTitle);
+
+        getContentPane().add(pnlTop, java.awt.BorderLayout.NORTH);
+
+        tblCollections.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+
+            }
+        ));
+        scrCollections.setPreferredSize(new java.awt.Dimension(480, 320));
+        scrCollections.setViewportView(tblCollections);
+
+        getContentPane().add(scrCollections, java.awt.BorderLayout.CENTER);
+
+        pnlBottom.setLayout(new java.awt.BorderLayout());
+
+        lblMessage.setText(" ");
+        pnlBottom.add(lblMessage, java.awt.BorderLayout.CENTER);
+
+        pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnRefresh.setText("Actualizar");
+        pnlButtons.add(btnRefresh);
+
+        btnClose.setText("Cerrar");
+        btnClose.addActionListener(this::btnCloseActionPerformed);
+        pnlButtons.add(btnClose);
+
+        pnlBottom.add(pnlButtons, java.awt.BorderLayout.EAST);
+
+        getContentPane().add(pnlBottom, java.awt.BorderLayout.SOUTH);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCloseActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCloseActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FrmAdministration().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnClose;
+    private javax.swing.JButton btnRefresh;
+    private javax.swing.JLabel lblMessage;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JPanel pnlBottom;
+    private javax.swing.JPanel pnlButtons;
+    private javax.swing.JPanel pnlTop;
+    private javax.swing.JScrollPane scrCollections;
+    private javax.swing.JTable tblCollections;
     // End of variables declaration//GEN-END:variables
 }
