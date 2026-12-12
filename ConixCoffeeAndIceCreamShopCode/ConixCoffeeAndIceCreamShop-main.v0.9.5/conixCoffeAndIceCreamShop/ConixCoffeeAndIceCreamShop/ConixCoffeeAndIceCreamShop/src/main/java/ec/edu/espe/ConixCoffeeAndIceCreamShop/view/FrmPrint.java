@@ -75,7 +75,7 @@ public class FrmPrint extends javax.swing.JFrame {
         lblReport.setText("Reporte:");
         pnlTop.add(lblReport);
 
-        cmbReport.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Productos", "Ingredientes" }));
+        cmbReport.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Productos", "Ingredientes", "Pedidos" }));
         pnlTop.add(cmbReport);
 
         getContentPane().add(pnlTop, java.awt.BorderLayout.NORTH);

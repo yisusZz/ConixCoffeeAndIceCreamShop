@@ -4,6 +4,10 @@
  */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
+import java.awt.event.ActionListener;
+import javax.swing.JOptionPane;
+import javax.swing.table.TableModel;
+
 /**
  *
  * @author Aleandro Fuel
@@ -13,10 +17,61 @@ public class FrmEmployees extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmEmployees.class.getName());
 
     /**
-     * Creates new form FrmEmployee
+     * Creates new form FrmEmployees
      */
     public FrmEmployees() {
         initComponents();
+    }
+
+    public void setAddListener(ActionListener listener) {
+        btnAdd.addActionListener(listener);
+    }
+
+    public void setToggleListener(ActionListener listener) {
+        btnToggle.addActionListener(listener);
+    }
+
+    public void setDeleteListener(ActionListener listener) {
+        btnDelete.addActionListener(listener);
+    }
+
+    public void setRefreshListener(ActionListener listener) {
+        btnRefresh.addActionListener(listener);
+    }
+
+    public String getUsername() {
+        return txtUsername.getText().trim();
+    }
+
+    public String getPassword() {
+        return new String(pwdPassword.getPassword());
+    }
+
+    public void clearForm() {
+        txtUsername.setText("");
+        pwdPassword.setText("");
+        txtUsername.requestFocusInWindow();
+    }
+
+    public void setEmployeesModel(TableModel model) {
+        tblEmployees.setModel(model);
+    }
+
+    public String getSelectedUsername() {
+        int row = tblEmployees.getSelectedRow();
+        if (row < 0) {
+            return null;
+        }
+        return String.valueOf(tblEmployees.getValueAt(row, 0));
+    }
+
+    public boolean confirm(String message) {
+        return JOptionPane.showConfirmDialog(this, message, "Confirmar",
+                JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+    }
+
+    public void showMessage(String message) {
+        lblMessage.setText(message);
     }
 
     /**
@@ -28,47 +83,111 @@ public class FrmEmployees extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        pnlForm = new javax.swing.JPanel();
+        lblUsername = new javax.swing.JLabel();
+        txtUsername = new javax.swing.JTextField();
+        lblPassword = new javax.swing.JLabel();
+        pwdPassword = new javax.swing.JPasswordField();
+        btnAdd = new javax.swing.JButton();
+        scrEmployees = new javax.swing.JScrollPane();
+        tblEmployees = new javax.swing.JTable();
+        pnlBottom = new javax.swing.JPanel();
+        lblMessage = new javax.swing.JLabel();
+        pnlButtons = new javax.swing.JPanel();
+        btnToggle = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        btnRefresh = new javax.swing.JButton();
+        btnClose = new javax.swing.JButton();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Empleados");
+
+        pnlForm.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblUsername.setText("Usuario:");
+        pnlForm.add(lblUsername);
+
+        txtUsername.setColumns(14);
+        pnlForm.add(txtUsername);
+
+        lblPassword.setText("Contraseña:");
+        pnlForm.add(lblPassword);
+
+        pwdPassword.setColumns(14);
+        pnlForm.add(pwdPassword);
+
+        btnAdd.setText("Agregar empleado");
+        pnlForm.add(btnAdd);
+
+        getContentPane().add(pnlForm, java.awt.BorderLayout.NORTH);
+
+        tblEmployees.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+
+            }
+        ));
+        scrEmployees.setPreferredSize(new java.awt.Dimension(640, 280));
+        scrEmployees.setViewportView(tblEmployees);
+
+        getContentPane().add(scrEmployees, java.awt.BorderLayout.CENTER);
+
+        pnlBottom.setLayout(new java.awt.BorderLayout());
+
+        lblMessage.setText(" ");
+        pnlBottom.add(lblMessage, java.awt.BorderLayout.CENTER);
+
+        pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnToggle.setText("Marcar entrada/salida");
+        pnlButtons.add(btnToggle);
+
+        btnDelete.setText("Eliminar");
+        pnlButtons.add(btnDelete);
+
+        btnRefresh.setText("Actualizar");
+        pnlButtons.add(btnRefresh);
+
+        btnClose.setText("Cerrar");
+        btnClose.addActionListener(this::btnCloseActionPerformed);
+        pnlButtons.add(btnClose);
+
+        pnlBottom.add(pnlButtons, java.awt.BorderLayout.EAST);
+
+        getContentPane().add(pnlBottom, java.awt.BorderLayout.SOUTH);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCloseActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCloseActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FrmEmployees().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnClose;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnRefresh;
+    private javax.swing.JButton btnToggle;
+    private javax.swing.JLabel lblMessage;
+    private javax.swing.JLabel lblPassword;
+    private javax.swing.JLabel lblUsername;
+    private javax.swing.JPanel pnlBottom;
+    private javax.swing.JPanel pnlButtons;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JPasswordField pwdPassword;
+    private javax.swing.JScrollPane scrEmployees;
+    private javax.swing.JTable tblEmployees;
+    private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
 }

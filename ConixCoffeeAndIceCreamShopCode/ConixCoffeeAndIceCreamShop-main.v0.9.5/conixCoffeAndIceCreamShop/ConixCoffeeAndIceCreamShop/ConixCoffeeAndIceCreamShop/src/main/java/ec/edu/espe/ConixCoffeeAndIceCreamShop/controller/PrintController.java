@@ -5,12 +5,16 @@
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.controller;
 
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Ingredient;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Order;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.IngredientMongoManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.OrderMongoManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.OrderMongoManager.OrderRecord;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmPrint;
 import java.awt.print.PrinterException;
 import java.text.MessageFormat;
+import java.util.List;
 import javax.print.PrintService;
 import javax.print.PrintServiceLookup;
 import javax.swing.JTable;
@@ -24,15 +28,18 @@ import javax.swing.table.DefaultTableModel;
 public class PrintController {
 
     private static final String PRODUCTS = "Productos";
+    private static final String ORDERS = "Pedidos";
 
     private final FrmPrint view;
     private final ProductMongoManager productManager;
     private final IngredientMongoManager ingredientManager;
+    private final OrderMongoManager orderManager;
 
     public PrintController(FrmPrint view) {
         this.view = view;
         this.productManager = new ProductMongoManager();
         this.ingredientManager = new IngredientMongoManager();
+        this.orderManager = new OrderMongoManager();
         this.view.setReportListener(event -> loadReport());
         this.view.setPrintListener(event -> print());
     }
@@ -52,6 +59,9 @@ public class PrintController {
             protected DefaultTableModel doInBackground() {
                 if (PRODUCTS.equals(report)) {
                     return buildProductsModel();
+                }
+                if (ORDERS.equals(report)) {
+                    return buildOrdersModel();
                 }
 
                 return buildIngredientsModel();
@@ -88,6 +98,42 @@ public class PrintController {
                 String.format("%.2f", product.getCost()),
                 String.format("%.2f", product.calculateProfit())
             });
+        }
+
+        return model;
+    }
+
+    private DefaultTableModel buildOrdersModel() {
+        String[] columns = {"Id", "Fecha", "Cliente", "Estado", "Artículos",
+            "Subtotal", "IVA", "Total"};
+        DefaultTableModel model = createModel(columns);
+        List<OrderRecord> records = orderManager.readOrders();
+        double grandTotal = 0;
+        int totalItems = 0;
+
+        for (int index = records.size() - 1; index >= 0; index--) {
+            OrderRecord record = records.get(index);
+            Order order = record.getOrder();
+            double total = order.calculateOrderTotal();
+            int items = order.calculateTotalItemsSold();
+            grandTotal += total;
+            totalItems += items;
+
+            model.addRow(new Object[]{
+                record.getId(),
+                record.getCreatedAt(),
+                record.getCustomerName(),
+                record.getStatus(),
+                items,
+                String.format("%.2f", order.calculateOrderSubtotal()),
+                String.format("%.2f", order.addTaxTotal()),
+                String.format("%.2f", total)
+            });
+        }
+
+        if (!records.isEmpty()) {
+            model.addRow(new Object[]{"", "", "TOTAL GENERAL", "", totalItems,
+                "", "", String.format("%.2f", grandTotal)});
         }
 
         return model;

@@ -35,9 +35,9 @@ public class MainController {
         this.view.getMniOrders().addActionListener(event -> openOrders());
         this.view.getMniCustomers().addActionListener(event -> openCustomers());
         this.view.getMniEmployees().addActionListener(
-                event -> new FrmEmployees().setVisible(true));
+                event -> openEmployees());
         this.view.getMniAdministration().addActionListener(
-                event -> new FrmAdministration().setVisible(true));
+                event -> openAdministration());
     }
 
     public void start() {
@@ -62,6 +62,14 @@ public class MainController {
 
     private void openCustomers() {
         new CustomersController(new FrmCustomers()).start();
+    }
+
+    private void openEmployees() {
+        new EmployeesController(new FrmEmployees()).start();
+    }
+
+    private void openAdministration() {
+        new AdministrationController(new FrmAdministration()).start();
     }
 
     private void logout() {

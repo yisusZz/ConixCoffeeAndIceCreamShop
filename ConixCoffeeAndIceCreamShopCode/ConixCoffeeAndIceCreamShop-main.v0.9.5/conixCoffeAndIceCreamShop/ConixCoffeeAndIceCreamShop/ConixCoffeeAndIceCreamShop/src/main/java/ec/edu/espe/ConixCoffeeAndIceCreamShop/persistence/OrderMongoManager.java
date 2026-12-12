@@ -128,6 +128,20 @@ public class OrderMongoManager {
                 .getMatchedCount() > 0;
     }
 
+    public int saveOrder(Order order) {
+        if (order == null || order.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "El pedido debe tener al menos un producto."
+            );
+        }
+
+        return createOrder("Consumidor final", "", "Pendiente", order);
+    }
+
+    public long countOrders() {
+        return getCollection().countDocuments();
+    }
+
     public boolean deleteOrder(int id) {
         return getCollection()
                 .deleteOne(Filters.eq("_id", id))
