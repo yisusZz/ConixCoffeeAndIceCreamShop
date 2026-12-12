@@ -4,19 +4,115 @@
  */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.BorderFactory;
+import javax.swing.JMenu;
+import javax.swing.JMenuItem;
+import javax.swing.JPopupMenu;
+import javax.swing.border.Border;
+
 /**
  *
  * @author Aleandro Fuel
  */
 public class FrmMain extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMain.class.getName());
+
+    private static final Color COLOR_CREAM = new Color(255, 245, 240);
+    private static final Color COLOR_PASTEL_PINK = new Color(250, 218, 221);
+    private static final Color COLOR_ROSE_PINK = new Color(244, 166, 184);
+    private static final Color COLOR_DEEP_ROSE = new Color(217, 119, 143);
+    private static final Color COLOR_COFFEE = new Color(111, 78, 55);
+    private static final Color COLOR_ESPRESSO = new Color(62, 36, 24);
 
     /**
      * Creates new form FrmMain
      */
     public FrmMain() {
         initComponents();
+        applyTheme();
+    }
+
+    private void applyTheme() {
+        Font menuFont = new Font("Segoe UI", Font.BOLD, 14);
+        Font itemFont = new Font("Segoe UI", Font.PLAIN, 13);
+
+        menuBar.setOpaque(true);
+        menuBar.setBackground(COLOR_COFFEE);
+        menuBar.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 3, 0, COLOR_ROSE_PINK),
+                BorderFactory.createEmptyBorder(4, 10, 4, 10)
+        ));
+
+        styleTopMenu(mnuFile, menuFont);
+        styleTopMenu(mnuManage, menuFont);
+
+        sepFile.setForeground(COLOR_ROSE_PINK);
+        sepFile.setBackground(COLOR_CREAM);
+
+        JMenuItem[] items = {
+            mniPrint, mniLogout, mniExit,
+            mniProducts, mniRecipes, mniNewOrder, mniOrders,
+            mniCustomers, mniEmployees, mniAdministration
+        };
+        for (JMenuItem item : items) {
+            styleMenuItem(item, itemFont);
+        }
+    }
+
+    private void styleTopMenu(JMenu menu, Font font) {
+        menu.setFont(font);
+        menu.setForeground(COLOR_CREAM);
+        menu.setBackground(COLOR_COFFEE);
+        menu.setOpaque(true);
+        menu.setBorder(BorderFactory.createEmptyBorder(4, 12, 4, 12));
+        menu.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        JPopupMenu popup = menu.getPopupMenu();
+        popup.setBackground(COLOR_CREAM);
+        popup.setBorder(BorderFactory.createLineBorder(COLOR_ROSE_PINK, 1));
+
+        menu.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                menu.setBackground(COLOR_ESPRESSO);
+                menu.setForeground(COLOR_PASTEL_PINK);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                if (!menu.isPopupMenuVisible()) {
+                    menu.setBackground(COLOR_COFFEE);
+                    menu.setForeground(COLOR_CREAM);
+                }
+            }
+        });
+    }
+
+    private void styleMenuItem(JMenuItem item, Font font) {
+        Border padding = BorderFactory.createEmptyBorder(6, 14, 6, 18);
+        item.setFont(font);
+        item.setOpaque(true);
+        item.setBackground(COLOR_CREAM);
+        item.setForeground(COLOR_ESPRESSO);
+        item.setBorder(padding);
+        item.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        item.addChangeListener(e -> {
+            if (item.isArmed()) {
+                item.setBackground(COLOR_PASTEL_PINK);
+                item.setForeground(COLOR_COFFEE);
+            } else {
+                item.setBackground(COLOR_CREAM);
+                item.setForeground(COLOR_ESPRESSO);
+            }
+        });
     }
 
     public javax.swing.JMenuItem getMniPrint() {
@@ -67,8 +163,16 @@ public class FrmMain extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        menuBar = new javax.swing.JMenuBar();
+        menuBar = new javax.swing.JMenuBar() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                g.setColor(COLOR_COFFEE);
+                g.fillRect(0, 0, getWidth(), getHeight());
+            }
+        };
         mnuFile = new javax.swing.JMenu();
         mniPrint = new javax.swing.JMenuItem();
         sepFile = new javax.swing.JPopupMenu.Separator();
@@ -82,7 +186,15 @@ public class FrmMain extends javax.swing.JFrame {
         mniCustomers = new javax.swing.JMenuItem();
         mniEmployees = new javax.swing.JMenuItem();
         mniAdministration = new javax.swing.JMenuItem();
+        pnlMain = new javax.swing.JPanel();
+        pnlCenter = new javax.swing.JPanel();
+        pnlCard = new javax.swing.JPanel();
+        lblLogo = new javax.swing.JLabel();
         lblWelcome = new javax.swing.JLabel();
+        lblSubtitle = new javax.swing.JLabel();
+        lblHint = new javax.swing.JLabel();
+        pnlFooter = new javax.swing.JPanel();
+        lblCopyright = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Conix Coffee and Ice Cream Shop - Menú principal");
@@ -128,10 +240,75 @@ public class FrmMain extends javax.swing.JFrame {
 
         setJMenuBar(menuBar);
 
+        pnlMain.setBackground(new java.awt.Color(255, 245, 240));
+        pnlMain.setPreferredSize(new java.awt.Dimension(760, 480));
+        pnlMain.setLayout(new java.awt.BorderLayout());
+
+        pnlCenter.setBorder(javax.swing.BorderFactory.createEmptyBorder(24, 40, 16, 40));
+        pnlCenter.setOpaque(false);
+        pnlCenter.setLayout(new java.awt.GridBagLayout());
+
+        pnlCard.setBackground(new java.awt.Color(250, 218, 221));
+        pnlCard.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+            javax.swing.BorderFactory.createLineBorder(new java.awt.Color(244, 166, 184), 2),
+            javax.swing.BorderFactory.createEmptyBorder(24, 44, 24, 44)
+        ));
+        pnlCard.setLayout(new java.awt.GridBagLayout());
+
+        lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 14, 0);
+        pnlCard.add(lblLogo, gridBagConstraints);
+
+        lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblWelcome.setForeground(new java.awt.Color(111, 78, 55));
         lblWelcome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblWelcome.setText("Bienvenido a Conix Coffee and Ice Cream Shop");
-        lblWelcome.setPreferredSize(new java.awt.Dimension(640, 360));
-        getContentPane().add(lblWelcome, java.awt.BorderLayout.CENTER);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 6, 0);
+        pnlCard.add(lblWelcome, gridBagConstraints);
+
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblSubtitle.setForeground(new java.awt.Color(217, 119, 143));
+        lblSubtitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblSubtitle.setText("Sistema de Gestión de Cafetería y Heladería");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 10, 0);
+        pnlCard.add(lblSubtitle, gridBagConstraints);
+
+        lblHint.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblHint.setForeground(new java.awt.Color(62, 36, 24));
+        lblHint.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblHint.setText("Selecciona una opción en «Gestión» o «Archivo» para comenzar.");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        pnlCard.add(lblHint, gridBagConstraints);
+
+        pnlCenter.add(pnlCard, new java.awt.GridBagConstraints());
+
+        pnlMain.add(pnlCenter, java.awt.BorderLayout.CENTER);
+
+        pnlFooter.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 20, 14, 20));
+        pnlFooter.setOpaque(false);
+        pnlFooter.setLayout(new java.awt.BorderLayout());
+
+        lblCopyright.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        lblCopyright.setForeground(new java.awt.Color(111, 78, 55));
+        lblCopyright.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCopyright.setText("© 2026 Conix Coffee and Ice Cream Shop. Todos los derechos reservados.");
+        pnlFooter.add(lblCopyright, java.awt.BorderLayout.CENTER);
+
+        pnlMain.add(pnlFooter, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(pnlMain, java.awt.BorderLayout.CENTER);
 
         pack();
         setLocationRelativeTo(null);
@@ -144,7 +321,7 @@ public class FrmMain extends javax.swing.JFrame {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -163,6 +340,10 @@ public class FrmMain extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel lblCopyright;
+    private javax.swing.JLabel lblHint;
+    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblSubtitle;
     private javax.swing.JLabel lblWelcome;
     private javax.swing.JMenuBar menuBar;
     private javax.swing.JMenuItem mniAdministration;
@@ -177,6 +358,10 @@ public class FrmMain extends javax.swing.JFrame {
     private javax.swing.JMenuItem mniRecipes;
     private javax.swing.JMenu mnuFile;
     private javax.swing.JMenu mnuManage;
+    private javax.swing.JPanel pnlCard;
+    private javax.swing.JPanel pnlCenter;
+    private javax.swing.JPanel pnlFooter;
+    private javax.swing.JPanel pnlMain;
     private javax.swing.JPopupMenu.Separator sepFile;
     // End of variables declaration//GEN-END:variables
 }
