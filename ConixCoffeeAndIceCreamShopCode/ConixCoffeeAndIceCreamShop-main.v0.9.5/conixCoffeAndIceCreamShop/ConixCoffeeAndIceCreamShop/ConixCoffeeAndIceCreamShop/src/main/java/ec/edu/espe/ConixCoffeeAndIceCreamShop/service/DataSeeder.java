@@ -11,7 +11,9 @@ import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Order;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OrderDetail;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Packaging;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Promotion;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Recipe;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Shift;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Supplier;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Tax;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.CustomerMongoManager;
@@ -20,9 +22,12 @@ import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.IngredientMongoManager
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.OrderMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.PackagingMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductMongoManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.PromotionMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.RecipeMongoManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ShiftMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.SupplierMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.TaxMongoManager;
+import java.time.LocalTime;
 import java.util.List;
 
 /**
@@ -37,7 +42,9 @@ public class DataSeeder {
     private final OrderMongoManager orderManager;
     private final PackagingMongoManager packagingManager;
     private final ProductMongoManager productManager;
+    private final PromotionMongoManager promotionManager;
     private final RecipeMongoManager recipeManager;
+    private final ShiftMongoManager shiftManager;
     private final SupplierMongoManager supplierManager;
     private final TaxMongoManager taxManager;
     private final OrderService orderService;
@@ -46,7 +53,8 @@ public class DataSeeder {
         this(new CustomerMongoManager(), new EmployeeMongoManager(),
                 new IngredientMongoManager(), new OrderMongoManager(),
                 new PackagingMongoManager(), new ProductMongoManager(),
-                new RecipeMongoManager(), new SupplierMongoManager(),
+                new PromotionMongoManager(), new RecipeMongoManager(),
+                new ShiftMongoManager(), new SupplierMongoManager(),
                 new TaxMongoManager(), new OrderService());
     }
 
@@ -56,7 +64,9 @@ public class DataSeeder {
             OrderMongoManager orderManager,
             PackagingMongoManager packagingManager,
             ProductMongoManager productManager,
+            PromotionMongoManager promotionManager,
             RecipeMongoManager recipeManager,
+            ShiftMongoManager shiftManager,
             SupplierMongoManager supplierManager,
             TaxMongoManager taxManager,
             OrderService orderService) {
@@ -66,7 +76,9 @@ public class DataSeeder {
         this.orderManager = orderManager;
         this.packagingManager = packagingManager;
         this.productManager = productManager;
+        this.promotionManager = promotionManager;
         this.recipeManager = recipeManager;
+        this.shiftManager = shiftManager;
         this.supplierManager = supplierManager;
         this.taxManager = taxManager;
         this.orderService = orderService;
@@ -80,6 +92,8 @@ public class DataSeeder {
         seedPackaging();
         seedIngredients();
         seedRecipes();
+        seedShifts();
+        seedPromotions();
         seedOrders();
     }
 
@@ -132,6 +146,34 @@ public class DataSeeder {
         taxManager.saveTax("IVA 15%", new Tax(15));
         taxManager.saveTax("IVA 12%", new Tax(12));
         taxManager.saveTax("IVA 0%", new Tax(0));
+    }
+
+    private void seedShifts() {
+        if (shiftManager.countShifts() > 0) {
+            return;
+        }
+
+        shiftManager.saveShift("Matutino",
+                new Shift(LocalTime.of(7, 0), LocalTime.of(15, 0)));
+        shiftManager.saveShift("Vespertino",
+                new Shift(LocalTime.of(15, 0), LocalTime.of(22, 0)));
+        shiftManager.saveShift("Fin de semana",
+                new Shift(LocalTime.of(9, 0), LocalTime.of(17, 0)));
+    }
+
+    private void seedPromotions() {
+        if (promotionManager.countPromotions() > 0) {
+            return;
+        }
+
+        promotionManager.savePromotion("Bienvenida",
+                new Promotion(true, 10));
+        promotionManager.savePromotion("Happy hour",
+                new Promotion(true, 15));
+        promotionManager.savePromotion("Día del helado",
+                new Promotion(true, 20));
+        promotionManager.savePromotion("Temporada baja",
+                new Promotion(false, 5));
     }
 
     private void seedPackaging() {
