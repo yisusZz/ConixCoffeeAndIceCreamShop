@@ -20,7 +20,7 @@ public class JsonFileManager {
             .create();
 
     private JsonFileManager() {
-        // Utility class: prevent object creation.
+        
     }
 
     public static void save(Object data, String fileName)
