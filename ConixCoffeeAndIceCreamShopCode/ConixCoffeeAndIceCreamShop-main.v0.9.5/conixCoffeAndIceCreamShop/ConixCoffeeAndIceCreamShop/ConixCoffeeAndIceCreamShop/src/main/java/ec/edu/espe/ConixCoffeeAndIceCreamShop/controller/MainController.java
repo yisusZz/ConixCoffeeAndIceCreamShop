@@ -4,6 +4,11 @@
  */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.controller;
 
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.User;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.CustomerMongoManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.CustomerReportManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductMongoManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductReportManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmAdministration;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmCustomers;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmEmployees;
@@ -14,6 +19,7 @@ import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmOrders;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmPrint;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmProduct;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmRecipes;
+import java.io.IOException;
 
 /**
  *
@@ -23,8 +29,9 @@ public class MainController {
 
     private final FrmMain view;
 
-    public MainController(FrmMain view) {
+    public MainController(FrmMain view, User user) {
         this.view = view;
+        this.view.setOwnerOptionsVisible(User.OWNER.equals(user.getRole()));
         this.view.getMniPrint().addActionListener(event -> openPrint());
         this.view.getMniLogout().addActionListener(event -> logout());
         this.view.getMniExit().addActionListener(event -> System.exit(0));
@@ -38,6 +45,11 @@ public class MainController {
                 event -> openEmployees());
         this.view.getMniAdministration().addActionListener(
                 event -> openAdministration());
+        this.view.getMniCustomersReport().addActionListener(
+                event -> generateCustomersReport());
+        this.view.getMniProductsReport().addActionListener(
+                event -> generateProductsReport());
+        this.view.getMniAbout().addActionListener(event -> showAbout());
     }
 
     public void start() {
@@ -70,6 +82,32 @@ public class MainController {
 
     private void openAdministration() {
         new AdministrationController(new FrmAdministration()).start();
+    }
+
+    private void generateCustomersReport() {
+        try {
+            new CustomerReportManager().generateReport(
+                    new CustomerMongoManager().readCustomers());
+            view.showMessage("Reporte de clientes generado en la carpeta reports.");
+        } catch (IOException | RuntimeException e) {
+            view.showMessage("No se pudo generar el reporte de clientes.");
+        }
+    }
+
+    private void generateProductsReport() {
+        try {
+            new ProductReportManager().generateReport(
+                    new ProductMongoManager().readProducts());
+            view.showMessage("Reporte de productos generado en la carpeta reports.");
+        } catch (IOException | RuntimeException e) {
+            view.showMessage("No se pudo generar el reporte de productos.");
+        }
+    }
+
+    private void showAbout() {
+        view.showMessage("Conix Coffee and Ice Cream Shop\n"
+                + "Sistema de gestión para cafetería y heladería\n"
+                + "Proyecto universitario - ESPE");
     }
 
     private void logout() {

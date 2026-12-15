@@ -67,7 +67,7 @@ public class LoginController {
                         view.showMessage("Usuario o contraseña incorrectos.");
                         view.clearPassword();
                     } else {
-                        openMain();
+                        openMain(user);
                     }
                 } catch (Exception e) {
                     view.showMessage("No se pudo conectar con la base de datos.");
@@ -76,8 +76,8 @@ public class LoginController {
         }.execute();
     }
 
-    private void openMain() {
+    private void openMain(User user) {
         view.dispose();
-        new MainController(new FrmMain()).start();
+        new MainController(new FrmMain(), user).start();
     }
 }

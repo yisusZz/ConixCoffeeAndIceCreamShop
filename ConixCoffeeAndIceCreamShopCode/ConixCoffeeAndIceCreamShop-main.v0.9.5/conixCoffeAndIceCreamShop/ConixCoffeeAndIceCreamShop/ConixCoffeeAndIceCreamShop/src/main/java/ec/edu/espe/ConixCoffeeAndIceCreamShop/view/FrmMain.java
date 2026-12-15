@@ -13,6 +13,7 @@ import java.awt.event.MouseEvent;
 import javax.swing.BorderFactory;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 import javax.swing.border.Border;
 
@@ -52,6 +53,8 @@ public class FrmMain extends javax.swing.JFrame {
 
         styleTopMenu(mnuFile, menuFont);
         styleTopMenu(mnuManage, menuFont);
+        styleTopMenu(mnuReports, menuFont);
+        styleTopMenu(mnuHelp, menuFont);
 
         sepFile.setForeground(COLOR_ROSE_PINK);
         sepFile.setBackground(COLOR_CREAM);
@@ -59,7 +62,8 @@ public class FrmMain extends javax.swing.JFrame {
         JMenuItem[] items = {
             mniPrint, mniLogout, mniExit,
             mniProducts, mniRecipes, mniNewOrder, mniOrders,
-            mniCustomers, mniEmployees, mniAdministration
+            mniCustomers, mniEmployees, mniAdministration,
+            mniCustomersReport, mniProductsReport, mniAbout
         };
         for (JMenuItem item : items) {
             styleMenuItem(item, itemFont);
@@ -155,6 +159,32 @@ public class FrmMain extends javax.swing.JFrame {
         return mniAdministration;
     }
 
+    public javax.swing.JMenuItem getMniCustomersReport() {
+        return mniCustomersReport;
+    }
+
+    public javax.swing.JMenuItem getMniProductsReport() {
+        return mniProductsReport;
+    }
+
+    public javax.swing.JMenuItem getMniAbout() {
+        return mniAbout;
+    }
+
+    public void setOwnerOptionsVisible(boolean visible) {
+        mniProducts.setVisible(visible);
+        mniRecipes.setVisible(visible);
+        mniEmployees.setVisible(visible);
+        mniAdministration.setVisible(visible);
+        mnuReports.setVisible(visible);
+    }
+
+    public void showMessage(String message) {
+        JOptionPane.showMessageDialog(this, message,
+                "Conix Coffee and Ice Cream Shop",
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -186,6 +216,11 @@ public class FrmMain extends javax.swing.JFrame {
         mniCustomers = new javax.swing.JMenuItem();
         mniEmployees = new javax.swing.JMenuItem();
         mniAdministration = new javax.swing.JMenuItem();
+        mnuReports = new javax.swing.JMenu();
+        mniCustomersReport = new javax.swing.JMenuItem();
+        mniProductsReport = new javax.swing.JMenuItem();
+        mnuHelp = new javax.swing.JMenu();
+        mniAbout = new javax.swing.JMenuItem();
         pnlMain = new javax.swing.JPanel();
         pnlCenter = new javax.swing.JPanel();
         pnlCard = new javax.swing.JPanel();
@@ -237,6 +272,23 @@ public class FrmMain extends javax.swing.JFrame {
         mnuManage.add(mniAdministration);
 
         menuBar.add(mnuManage);
+
+        mnuReports.setText("Reportes");
+
+        mniCustomersReport.setText("Clientes (CSV)");
+        mnuReports.add(mniCustomersReport);
+
+        mniProductsReport.setText("Productos (CSV)");
+        mnuReports.add(mniProductsReport);
+
+        menuBar.add(mnuReports);
+
+        mnuHelp.setText("Ayuda");
+
+        mniAbout.setText("Acerca de");
+        mnuHelp.add(mniAbout);
+
+        menuBar.add(mnuHelp);
 
         setJMenuBar(menuBar);
 
@@ -346,8 +398,10 @@ public class FrmMain extends javax.swing.JFrame {
     private javax.swing.JLabel lblSubtitle;
     private javax.swing.JLabel lblWelcome;
     private javax.swing.JMenuBar menuBar;
+    private javax.swing.JMenuItem mniAbout;
     private javax.swing.JMenuItem mniAdministration;
     private javax.swing.JMenuItem mniCustomers;
+    private javax.swing.JMenuItem mniCustomersReport;
     private javax.swing.JMenuItem mniEmployees;
     private javax.swing.JMenuItem mniExit;
     private javax.swing.JMenuItem mniLogout;
@@ -355,9 +409,12 @@ public class FrmMain extends javax.swing.JFrame {
     private javax.swing.JMenuItem mniOrders;
     private javax.swing.JMenuItem mniPrint;
     private javax.swing.JMenuItem mniProducts;
+    private javax.swing.JMenuItem mniProductsReport;
     private javax.swing.JMenuItem mniRecipes;
     private javax.swing.JMenu mnuFile;
+    private javax.swing.JMenu mnuHelp;
     private javax.swing.JMenu mnuManage;
+    private javax.swing.JMenu mnuReports;
     private javax.swing.JPanel pnlCard;
     private javax.swing.JPanel pnlCenter;
     private javax.swing.JPanel pnlFooter;
