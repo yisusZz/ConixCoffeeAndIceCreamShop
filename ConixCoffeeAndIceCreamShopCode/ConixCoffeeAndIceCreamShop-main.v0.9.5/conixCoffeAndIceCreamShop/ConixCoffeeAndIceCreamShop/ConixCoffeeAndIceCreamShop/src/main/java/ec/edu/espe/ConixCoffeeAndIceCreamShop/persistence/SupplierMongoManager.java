@@ -49,6 +49,13 @@ public class SupplierMongoManager {
         return toSupplier(document);
     }
 
+    public boolean updateSupplier(String originalName, Supplier supplier) {
+        return getCollection()
+                .replaceOne(Filters.eq("name", originalName),
+                        toDocument(supplier))
+                .getMatchedCount() > 0;
+    }
+
     public boolean deleteByName(String name) {
         return getCollection()
                 .deleteOne(Filters.eq("name", name))

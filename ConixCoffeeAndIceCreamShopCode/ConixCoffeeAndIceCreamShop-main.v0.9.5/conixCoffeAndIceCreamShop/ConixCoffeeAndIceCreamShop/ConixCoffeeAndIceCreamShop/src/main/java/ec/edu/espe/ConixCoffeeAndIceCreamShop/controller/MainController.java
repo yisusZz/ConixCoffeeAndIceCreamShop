@@ -12,13 +12,19 @@ import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductReportManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmAdministration;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmCustomers;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmEmployees;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmIngredients;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmLogin;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmMain;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmNewOrder;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmOrders;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmPackaging;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmPrint;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmProduct;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmPromotions;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmRecipes;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmShifts;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmSuppliers;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmTaxes;
 import java.io.IOException;
 
 /**
@@ -45,6 +51,16 @@ public class MainController {
                 event -> openEmployees());
         this.view.getMniAdministration().addActionListener(
                 event -> openAdministration());
+        this.view.getMniPromotions().addActionListener(
+                event -> openPromotions());
+        this.view.getMniShifts().addActionListener(event -> openShifts());
+        this.view.getMniTaxes().addActionListener(event -> openTaxes());
+        this.view.getMniIngredients().addActionListener(
+                event -> openIngredients());
+        this.view.getMniSuppliers().addActionListener(
+                event -> openSuppliers());
+        this.view.getMniPackaging().addActionListener(
+                event -> openPackaging());
         this.view.getMniCustomersReport().addActionListener(
                 event -> generateCustomersReport());
         this.view.getMniProductsReport().addActionListener(
@@ -82,6 +98,30 @@ public class MainController {
 
     private void openAdministration() {
         new AdministrationController(new FrmAdministration()).start();
+    }
+
+    private void openPromotions() {
+        new PromotionsController(new FrmPromotions()).start();
+    }
+
+    private void openShifts() {
+        new ShiftsController(new FrmShifts()).start();
+    }
+
+    private void openTaxes() {
+        new TaxesController(new FrmTaxes()).start();
+    }
+
+    private void openIngredients() {
+        new IngredientsController(new FrmIngredients()).start();
+    }
+
+    private void openSuppliers() {
+        new SuppliersController(new FrmSuppliers()).start();
+    }
+
+    private void openPackaging() {
+        new PackagingController(new FrmPackaging()).start();
     }
 
     private void generateCustomersReport() {

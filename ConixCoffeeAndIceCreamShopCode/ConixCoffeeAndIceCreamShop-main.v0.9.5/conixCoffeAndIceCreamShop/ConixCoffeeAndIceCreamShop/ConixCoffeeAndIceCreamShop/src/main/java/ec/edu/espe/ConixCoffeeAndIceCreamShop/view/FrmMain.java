@@ -53,6 +53,7 @@ public class FrmMain extends javax.swing.JFrame {
 
         styleTopMenu(mnuFile, menuFont);
         styleTopMenu(mnuManage, menuFont);
+        styleTopMenu(mnuInventory, menuFont);
         styleTopMenu(mnuReports, menuFont);
         styleTopMenu(mnuHelp, menuFont);
 
@@ -63,6 +64,8 @@ public class FrmMain extends javax.swing.JFrame {
             mniPrint, mniLogout, mniExit,
             mniProducts, mniRecipes, mniNewOrder, mniOrders,
             mniCustomers, mniEmployees, mniAdministration,
+            mniPromotions, mniShifts, mniTaxes,
+            mniIngredients, mniSuppliers, mniPackaging,
             mniCustomersReport, mniProductsReport, mniAbout
         };
         for (JMenuItem item : items) {
@@ -159,6 +162,30 @@ public class FrmMain extends javax.swing.JFrame {
         return mniAdministration;
     }
 
+    public javax.swing.JMenuItem getMniPromotions() {
+        return mniPromotions;
+    }
+
+    public javax.swing.JMenuItem getMniShifts() {
+        return mniShifts;
+    }
+
+    public javax.swing.JMenuItem getMniTaxes() {
+        return mniTaxes;
+    }
+
+    public javax.swing.JMenuItem getMniIngredients() {
+        return mniIngredients;
+    }
+
+    public javax.swing.JMenuItem getMniSuppliers() {
+        return mniSuppliers;
+    }
+
+    public javax.swing.JMenuItem getMniPackaging() {
+        return mniPackaging;
+    }
+
     public javax.swing.JMenuItem getMniCustomersReport() {
         return mniCustomersReport;
     }
@@ -176,6 +203,9 @@ public class FrmMain extends javax.swing.JFrame {
         mniRecipes.setVisible(visible);
         mniEmployees.setVisible(visible);
         mniAdministration.setVisible(visible);
+        mniPromotions.setVisible(visible);
+        mniTaxes.setVisible(visible);
+        mnuInventory.setVisible(visible);
         mnuReports.setVisible(visible);
     }
 
@@ -216,6 +246,13 @@ public class FrmMain extends javax.swing.JFrame {
         mniCustomers = new javax.swing.JMenuItem();
         mniEmployees = new javax.swing.JMenuItem();
         mniAdministration = new javax.swing.JMenuItem();
+        mniPromotions = new javax.swing.JMenuItem();
+        mniShifts = new javax.swing.JMenuItem();
+        mniTaxes = new javax.swing.JMenuItem();
+        mnuInventory = new javax.swing.JMenu();
+        mniIngredients = new javax.swing.JMenuItem();
+        mniSuppliers = new javax.swing.JMenuItem();
+        mniPackaging = new javax.swing.JMenuItem();
         mnuReports = new javax.swing.JMenu();
         mniCustomersReport = new javax.swing.JMenuItem();
         mniProductsReport = new javax.swing.JMenuItem();
@@ -271,7 +308,29 @@ public class FrmMain extends javax.swing.JFrame {
         mniAdministration.setText("Administración");
         mnuManage.add(mniAdministration);
 
+        mniPromotions.setText("Promociones");
+        mnuManage.add(mniPromotions);
+
+        mniShifts.setText("Turnos");
+        mnuManage.add(mniShifts);
+
+        mniTaxes.setText("Impuestos");
+        mnuManage.add(mniTaxes);
+
         menuBar.add(mnuManage);
+
+        mnuInventory.setText("Inventario");
+
+        mniIngredients.setText("Ingredientes");
+        mnuInventory.add(mniIngredients);
+
+        mniSuppliers.setText("Proveedores");
+        mnuInventory.add(mniSuppliers);
+
+        mniPackaging.setText("Empaques");
+        mnuInventory.add(mniPackaging);
+
+        menuBar.add(mnuInventory);
 
         mnuReports.setText("Reportes");
 
@@ -404,15 +463,22 @@ public class FrmMain extends javax.swing.JFrame {
     private javax.swing.JMenuItem mniCustomersReport;
     private javax.swing.JMenuItem mniEmployees;
     private javax.swing.JMenuItem mniExit;
+    private javax.swing.JMenuItem mniIngredients;
     private javax.swing.JMenuItem mniLogout;
     private javax.swing.JMenuItem mniNewOrder;
     private javax.swing.JMenuItem mniOrders;
+    private javax.swing.JMenuItem mniPackaging;
     private javax.swing.JMenuItem mniPrint;
     private javax.swing.JMenuItem mniProducts;
     private javax.swing.JMenuItem mniProductsReport;
+    private javax.swing.JMenuItem mniPromotions;
     private javax.swing.JMenuItem mniRecipes;
+    private javax.swing.JMenuItem mniShifts;
+    private javax.swing.JMenuItem mniSuppliers;
+    private javax.swing.JMenuItem mniTaxes;
     private javax.swing.JMenu mnuFile;
     private javax.swing.JMenu mnuHelp;
+    private javax.swing.JMenu mnuInventory;
     private javax.swing.JMenu mnuManage;
     private javax.swing.JMenu mnuReports;
     private javax.swing.JPanel pnlCard;
