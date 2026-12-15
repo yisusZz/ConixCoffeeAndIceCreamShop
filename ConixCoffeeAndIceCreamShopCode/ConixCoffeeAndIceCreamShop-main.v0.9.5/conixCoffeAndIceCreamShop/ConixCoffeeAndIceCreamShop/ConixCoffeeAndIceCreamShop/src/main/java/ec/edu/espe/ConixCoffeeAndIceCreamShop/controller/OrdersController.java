@@ -7,11 +7,15 @@ package ec.edu.espe.ConixCoffeeAndIceCreamShop.controller;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Order;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.OrderDetail;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Packaging;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Tax;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.CustomerMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.OrderMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.OrderMongoManager.OrderRecord;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.PackagingMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.ProductMongoManager;
+import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.TaxMongoManager;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.service.OrderService;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmOrders;
 import java.util.ArrayList;
@@ -29,29 +33,66 @@ public class OrdersController {
     private final OrderMongoManager orderMongoManager;
     private final ProductMongoManager productMongoManager;
     private final CustomerMongoManager customerMongoManager;
+    private final TaxMongoManager taxMongoManager;
+    private final PackagingMongoManager packagingMongoManager;
     private final OrderService orderService;
 
     private List<Product> products = new ArrayList<>();
     private List<Customer> customers = new ArrayList<>();
     private List<OrderRecord> allOrders = new ArrayList<>();
     private List<OrderRecord> filteredOrders = new ArrayList<>();
+    private List<TaxPreset> taxPresets = new ArrayList<>();
+    private List<Packaging> packagingPresets = new ArrayList<>();
 
     private Order currentOrder = new Order();
     private OrderRecord selectedRecord = null;
+    private boolean fillingPresets = false;
+
+    private static class TaxPreset {
+        final String name;
+        final double rate;
+
+        TaxPreset(String name, double rate) {
+            this.name = name;
+            this.rate = rate;
+        }
+    }
 
     public OrdersController(FrmOrders view) {
         this.view = view;
         this.orderMongoManager = new OrderMongoManager();
         this.productMongoManager = new ProductMongoManager();
         this.customerMongoManager = new CustomerMongoManager();
+        this.taxMongoManager = new TaxMongoManager();
+        this.packagingMongoManager = new PackagingMongoManager();
         this.orderService = new OrderService();
 
         this.view.setFilterListener(event -> applyFilter());
         this.view.setSearchListener(event -> applyFilter());
+        this.view.setClearFilterListener(event -> clearFilter());
+        this.view.setRefreshListener(event -> loadInitialData());
+
         this.view.setAddDetailListener(event -> addDetail());
         this.view.setRemoveDetailListener(event -> removeDetail());
+        this.view.setIncrementQtyListener(event -> changeDetailQuantity(1));
+        this.view.setDecrementQtyListener(event -> changeDetailQuantity(-1));
+
+        this.view.setTaxPresetListener(event -> {
+            if (!fillingPresets) {
+                applyTaxPreset();
+            }
+        });
+        this.view.setPackagingPresetListener(event -> {
+            if (!fillingPresets) {
+                applyPackagingPreset();
+            }
+        });
         this.view.setCalculateListener(event -> recalculate());
+
         this.view.setNewListener(event -> newOrder());
+        this.view.setDuplicateListener(event -> duplicateOrder());
+        this.view.setMarkCompletedListener(event -> markSelectedCompleted());
+        this.view.setReceiptListener(event -> showReceipt());
         this.view.setSaveListener(event -> saveOrder());
         this.view.setDeleteListener(event -> deleteOrder());
         this.view.setOrderSelectionListener(event -> {
@@ -67,14 +108,23 @@ public class OrdersController {
     }
 
     private void loadInitialData() {
-        view.showMessage("Cargando pedidos, clientes y productos...");
+        view.showMessage("Cargando pedidos, clientes, productos y configuraciones...");
 
         new SwingWorker<Void, Void>() {
+            private List<TaxPreset> loadedTaxes = new ArrayList<>();
+
             @Override
             protected Void doInBackground() {
                 products = productMongoManager.readProducts();
                 customers = customerMongoManager.readCustomers();
                 allOrders = orderMongoManager.readOrders();
+                packagingPresets = packagingMongoManager.readPackaging();
+                for (String name : taxMongoManager.readTaxNames()) {
+                    Tax t = taxMongoManager.findTax(name);
+                    if (t != null) {
+                        loadedTaxes.add(new TaxPreset(name, t.getTaxRate()));
+                    }
+                }
                 return null;
             }
 
@@ -82,13 +132,13 @@ public class OrdersController {
             protected void done() {
                 try {
                     get();
+                    taxPresets = loadedTaxes;
                     fillCombos();
                     applyFilter();
                     refreshDetails();
-                    view.adjustSize();
                     view.showMessage(allOrders.size() + " pedido(s) cargado(s).");
                 } catch (Exception e) {
-                    view.showMessage("No se pudo cargar la información de MongoDB.");
+                    view.showMessage("No se pudo cargar la información de MongoDB.", true);
                 }
             }
         }.execute();
@@ -110,7 +160,7 @@ public class OrdersController {
                         view.showMessage(messageAfter);
                     }
                 } catch (Exception e) {
-                    view.showMessage("No se pudo actualizar la lista de pedidos.");
+                    view.showMessage("No se pudo actualizar la lista de pedidos.", true);
                 }
             }
         }.execute();
@@ -128,10 +178,32 @@ public class OrdersController {
         String[] productOptions = new String[products.size()];
         for (int i = 0; i < products.size(); i++) {
             productOptions[i] = products.get(i).getName() + " - $"
-                    + String.format("%.2f",
-                            products.get(i).calculateFinalPrice());
+                    + String.format("%.2f", products.get(i).calculateFinalPrice());
         }
         view.setProductOptions(productOptions);
+
+        fillingPresets = true;
+        String[] taxOptions = new String[taxPresets.size() + 1];
+        taxOptions[0] = "Personalizado";
+        for (int i = 0; i < taxPresets.size(); i++) {
+            taxOptions[i + 1] = taxPresets.get(i).name;
+        }
+        view.setTaxPresetOptions(taxOptions);
+
+        String[] pkgOptions = new String[packagingPresets.size() + 1];
+        pkgOptions[0] = "Personalizado";
+        for (int i = 0; i < packagingPresets.size(); i++) {
+            Packaging p = packagingPresets.get(i);
+            pkgOptions[i + 1] = String.format("%s ($%.2f)", p.getPackagingType(), p.getUnitCost());
+        }
+        view.setPackagingPresetOptions(pkgOptions);
+        fillingPresets = false;
+    }
+
+    private void clearFilter() {
+        view.setFilterStatus("Todos");
+        view.setSearchText("");
+        applyFilter();
     }
 
     private void applyFilter() {
@@ -139,6 +211,9 @@ public class OrdersController {
         String query = view.getSearchText().trim().toLowerCase();
 
         filteredOrders = new ArrayList<>();
+        int pendingCount = 0;
+        double sumTotal = 0.0;
+
         for (OrderRecord record : allOrders) {
             boolean matchesStatus = "Todos".equals(statusFilter)
                     || record.getStatus().equalsIgnoreCase(statusFilter);
@@ -149,10 +224,17 @@ public class OrdersController {
 
             if (matchesStatus && matchesQuery) {
                 filteredOrders.add(record);
+                if ("Pendiente".equalsIgnoreCase(record.getStatus())) {
+                    pendingCount++;
+                }
+                if (!"Cancelado".equalsIgnoreCase(record.getStatus())) {
+                    sumTotal += record.getOrder().calculateOrderTotal();
+                }
             }
         }
 
         view.setOrdersTableModel(buildOrdersModel());
+        view.setKpis(filteredOrders.size(), pendingCount, sumTotal);
     }
 
     private void loadSelectedOrder() {
@@ -163,6 +245,7 @@ public class OrdersController {
 
         selectedRecord = filteredOrders.get(row);
         currentOrder = cloneOrder(selectedRecord.getOrder());
+        view.setEditingOrderLabel("Editando pedido #" + selectedRecord.getId());
 
         selectCustomerInCombo(selectedRecord.getCustomerEmail());
         view.setSelectedStatus(selectedRecord.getStatus());
@@ -184,7 +267,7 @@ public class OrdersController {
         }
 
         refreshDetails();
-        view.showMessage("Pedido #" + selectedRecord.getId() + " seleccionado.");
+        view.showMessage("Pedido #" + selectedRecord.getId() + " cargado para edición.");
     }
 
     private void selectCustomerInCombo(String email) {
@@ -201,10 +284,32 @@ public class OrdersController {
         view.setSelectedCustomerIndex(0);
     }
 
+    private void applyTaxPreset() {
+        int idx = view.getSelectedTaxPresetIndex();
+        if (idx > 0 && idx - 1 < taxPresets.size()) {
+            TaxPreset preset = taxPresets.get(idx - 1);
+            view.setTaxText(String.format("%.2f", preset.rate));
+            recalculate();
+        }
+    }
+
+    private void applyPackagingPreset() {
+        int idx = view.getSelectedPackagingPresetIndex();
+        if (idx > 0 && idx - 1 < packagingPresets.size()) {
+            Packaging pkg = packagingPresets.get(idx - 1);
+            view.setPackagingTypeText(pkg.getPackagingType());
+            view.setPackagingCostText(String.format("%.2f", pkg.getUnitCost()));
+            if ("0".equals(view.getPackagingQtyText().trim()) || view.getPackagingQtyText().trim().isEmpty()) {
+                view.setPackagingQtyText("1");
+            }
+            recalculate();
+        }
+    }
+
     private void addDetail() {
         int productIndex = view.getSelectedProductIndex();
         if (productIndex < 0 || productIndex >= products.size()) {
-            view.showMessage("Seleccione un producto.");
+            view.showMessage("Seleccione un producto.", true);
             return;
         }
 
@@ -215,7 +320,7 @@ public class OrdersController {
         try {
             quantity = Integer.parseInt(view.getQuantityText().trim());
         } catch (NumberFormatException e) {
-            view.showMessage("La cantidad debe ser un número entero.");
+            view.showMessage("La cantidad debe ser un número entero.", true);
             return;
         }
 
@@ -223,7 +328,7 @@ public class OrdersController {
             String discText = view.getItemDiscountText().trim().replace(',', '.');
             itemDiscount = discText.isEmpty() ? 0.0 : Double.parseDouble(discText);
         } catch (NumberFormatException e) {
-            view.showMessage("El descuento del producto debe ser un número.");
+            view.showMessage("El descuento del producto debe ser un número.", true);
             return;
         }
 
@@ -245,8 +350,40 @@ public class OrdersController {
                 view.showMessage("Producto agregado al pedido.");
             }
         } catch (IllegalArgumentException e) {
-            view.showMessage(e.getMessage());
+            view.showMessage(e.getMessage(), true);
         }
+    }
+
+    private void changeDetailQuantity(int delta) {
+        int row = view.getSelectedDetailRow();
+        List<OrderDetail> details = orderService.getOrderDetails(currentOrder);
+        if (row < 0 || row >= details.size()) {
+            view.showMessage("Selecciona una fila en el detalle del pedido.", true);
+            return;
+        }
+
+        OrderDetail detail = details.get(row);
+        int newQty = detail.getQuantity() + delta;
+        if (newQty <= 0) {
+            orderService.removeProduct(currentOrder, detail);
+            if (currentOrder.getDiscount() > currentOrder.calculateOrderSubtotal()) {
+                currentOrder.setDiscount(0.0);
+                view.setGeneralDiscountText("0");
+            }
+            refreshDetails();
+            view.showMessage("Producto quitado del pedido.");
+            return;
+        }
+
+        detail.setQuantity(newQty);
+        detail.calculateSubtotal();
+        if (currentOrder.getDiscount() > currentOrder.calculateOrderSubtotal()) {
+            currentOrder.setDiscount(0.0);
+            view.setGeneralDiscountText("0");
+        }
+        refreshDetails();
+        view.setSelectedDetailRow(row);
+        view.showMessage("Cantidad actualizada a " + newQty + ".");
     }
 
     private OrderDetail findDetail(Product product, double discountPct) {
@@ -264,7 +401,7 @@ public class OrdersController {
         List<OrderDetail> details = orderService.getOrderDetails(currentOrder);
 
         if (row < 0 || row >= details.size()) {
-            view.showMessage("Seleccione un producto del detalle.");
+            view.showMessage("Seleccione un producto del detalle.", true);
             return;
         }
 
@@ -289,6 +426,7 @@ public class OrdersController {
         selectedRecord = null;
         currentOrder = new Order();
         view.clearOrderSelection();
+        view.setEditingOrderLabel("Nuevo pedido");
         view.setSelectedCustomerIndex(0);
         view.setSelectedStatus("Pendiente");
         view.resetQuantity();
@@ -298,12 +436,117 @@ public class OrdersController {
         view.setPackagingCostText("0");
         view.setPackagingQtyText("0");
         refreshDetails();
-        view.showMessage("Nuevo pedido listo.");
+        view.showMessage("Nuevo pedido listo para ingresar productos.");
+    }
+
+    private void duplicateOrder() {
+        if (selectedRecord == null) {
+            view.showMessage("Selecciona un pedido de la lista superior para duplicar.", true);
+            return;
+        }
+        Order cloned = cloneOrder(selectedRecord.getOrder());
+        String email = selectedRecord.getCustomerEmail();
+        selectedRecord = null;
+        currentOrder = cloned;
+        view.clearOrderSelection();
+        view.setEditingOrderLabel("Nuevo pedido (duplicado)");
+        selectCustomerInCombo(email);
+        view.setSelectedStatus("Pendiente");
+        refreshDetails();
+        view.showMessage("Pedido duplicado como borrador nuevo. Presiona 'Guardar pedido' para registrarlo.");
+    }
+
+    private void markSelectedCompleted() {
+        if (selectedRecord == null) {
+            view.showMessage("Selecciona un pedido de la lista superior.", true);
+            return;
+        }
+        if ("Completado".equalsIgnoreCase(selectedRecord.getStatus())) {
+            view.showMessage("El pedido #" + selectedRecord.getId() + " ya está completado.");
+            return;
+        }
+
+        final int id = selectedRecord.getId();
+        final String name = selectedRecord.getCustomerName();
+        final String email = selectedRecord.getCustomerEmail();
+        final String createdAt = selectedRecord.getCreatedAt();
+        final Order orderSnapshot = cloneOrder(selectedRecord.getOrder());
+
+        view.showMessage("Actualizando estado del pedido #" + id + "...");
+        new SwingWorker<Boolean, Void>() {
+            @Override
+            protected Boolean doInBackground() {
+                return orderMongoManager.updateOrder(
+                        id, name, email, "Completado", createdAt, orderSnapshot);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    if (get()) {
+                        view.setSelectedStatus("Completado");
+                        reloadOrders("Pedido #" + id + " marcado como Completado.");
+                    } else {
+                        view.showMessage("No se encontró el pedido en MongoDB.", true);
+                    }
+                } catch (Exception e) {
+                    view.showMessage("No se pudo actualizar el estado del pedido.", true);
+                }
+            }
+        }.execute();
+    }
+
+    private void showReceipt() {
+        if (currentOrder.isEmpty()) {
+            view.showMessage("Agrega al menos un producto o selecciona un pedido para ver el comprobante.", true);
+            return;
+        }
+        if (!applyOrderConfiguration()) {
+            return;
+        }
+
+        String headerId = selectedRecord != null ? "#" + selectedRecord.getId() : "Borrador nuevo";
+        String date = selectedRecord != null ? selectedRecord.getCreatedAt() : "Actual";
+        int customerIdx = view.getSelectedCustomerIndex();
+        String customerName = "Consumidor final";
+        if (customerIdx > 0 && customerIdx - 1 < customers.size()) {
+            customerName = customers.get(customerIdx - 1).getName();
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("=========================================\n");
+        sb.append("     CONIX COFFEE & ICE CREAM SHOP\n");
+        sb.append("=========================================\n");
+        sb.append("Pedido:  ").append(headerId).append("\n");
+        sb.append("Fecha:   ").append(date).append("\n");
+        sb.append("Cliente: ").append(customerName).append("\n");
+        sb.append("Estado:  ").append(view.getSelectedStatus()).append("\n");
+        sb.append("-----------------------------------------\n");
+        sb.append(String.format("%-18s %4s %8s %8s\n", "Producto", "Cant", "P.Unit", "Total"));
+        sb.append("-----------------------------------------\n");
+        for (OrderDetail d : orderService.getOrderDetails(currentOrder)) {
+            String prodName = d.getProduct().getName();
+            if (prodName.length() > 18) {
+                prodName = prodName.substring(0, 17) + ".";
+            }
+            sb.append(String.format("%-18s %4d %8.2f %8.2f\n",
+                    prodName, d.getQuantity(), d.getUnitPrice(), d.calculateTotal()));
+        }
+        sb.append("-----------------------------------------\n");
+        sb.append(String.format("%-28s $%8.2f\n", "Subtotal:", orderService.calculateSubtotal(currentOrder)));
+        sb.append(String.format("%-28s-$%8.2f\n", "Descuento:", currentOrder.calculateDiscount()));
+        sb.append(String.format("%-28s $%8.2f\n", "IVA:", currentOrder.addTaxTotal()));
+        sb.append(String.format("%-28s $%8.2f\n", "Empaque:", currentOrder.addPackagingTotalCost()));
+        sb.append("=========================================\n");
+        sb.append(String.format("%-28s $%8.2f\n", "TOTAL A PAGAR:", orderService.calculateTotal(currentOrder)));
+        sb.append("=========================================\n");
+
+        view.showReceiptDialog("Comprobante de pedido " + headerId, sb.toString());
     }
 
     private void saveOrder() {
         if (currentOrder.isEmpty()) {
-            view.showMessage("Agregue al menos un producto al pedido.");
+            view.showMessage("Agregue al menos un producto al pedido.", true);
             return;
         }
 
@@ -342,7 +585,7 @@ public class OrdersController {
                         newOrder();
                         reloadOrders("Pedido #" + newId + " guardado en MongoDB.");
                     } catch (Exception e) {
-                        view.showMessage("No se pudo guardar el pedido en MongoDB.");
+                        view.showMessage("No se pudo guardar el pedido en MongoDB.", true);
                     }
                 }
             }.execute();
@@ -362,10 +605,10 @@ public class OrdersController {
                         if (get()) {
                             reloadOrders("Pedido #" + id + " actualizado en MongoDB.");
                         } else {
-                            view.showMessage("No se encontró el pedido en MongoDB.");
+                            view.showMessage("No se encontró el pedido en MongoDB.", true);
                         }
                     } catch (Exception e) {
-                        view.showMessage("No se pudo actualizar el pedido en MongoDB.");
+                        view.showMessage("No se pudo actualizar el pedido en MongoDB.", true);
                     }
                 }
             }.execute();
@@ -374,11 +617,16 @@ public class OrdersController {
 
     private void deleteOrder() {
         if (selectedRecord == null) {
-            view.showMessage("Seleccione un pedido de la tabla superior.");
+            view.showMessage("Seleccione un pedido de la tabla superior.", true);
             return;
         }
 
         int id = selectedRecord.getId();
+        if (!view.confirmAction("Eliminar pedido",
+                "¿Seguro que deseas eliminar el pedido #" + id + " de forma permanente?")) {
+            return;
+        }
+
         view.showMessage("Eliminando pedido #" + id + "...");
 
         new SwingWorker<Boolean, Void>() {
@@ -394,10 +642,10 @@ public class OrdersController {
                         newOrder();
                         reloadOrders("Pedido #" + id + " eliminado de MongoDB.");
                     } else {
-                        view.showMessage("No se encontró el pedido en MongoDB.");
+                        view.showMessage("No se encontró el pedido en MongoDB.", true);
                     }
                 } catch (Exception e) {
-                    view.showMessage("No se pudo eliminar el pedido.");
+                    view.showMessage("No se pudo eliminar el pedido.", true);
                 }
             }
         }.execute();
@@ -429,10 +677,10 @@ public class OrdersController {
             double discount = discText.isEmpty() ? 0.0 : Double.parseDouble(discText);
             orderService.applyDiscount(currentOrder, discount);
         } catch (NumberFormatException e) {
-            view.showMessage("El descuento general debe ser un número.");
+            view.showMessage("El descuento general debe ser un número.", true);
             return false;
         } catch (IllegalArgumentException e) {
-            view.showMessage("El descuento no puede ser negativo ni mayor al subtotal.");
+            view.showMessage("El descuento no puede ser negativo ni mayor al subtotal.", true);
             return false;
         }
 
@@ -441,10 +689,10 @@ public class OrdersController {
             double taxRate = taxText.isEmpty() ? 0.0 : Double.parseDouble(taxText);
             orderService.configureTax(currentOrder, taxRate);
         } catch (NumberFormatException e) {
-            view.showMessage("El IVA debe ser un número.");
+            view.showMessage("El IVA debe ser un número.", true);
             return false;
         } catch (IllegalArgumentException e) {
-            view.showMessage("El IVA debe estar entre 0 y 100.");
+            view.showMessage("El IVA debe estar entre 0 y 100.", true);
             return false;
         }
 
@@ -460,10 +708,10 @@ public class OrdersController {
 
             orderService.configurePackaging(currentOrder, pkgType, pkgCost, pkgQty);
         } catch (NumberFormatException e) {
-            view.showMessage("Costo y cantidad de empaque deben ser numéricos.");
+            view.showMessage("Costo y cantidad de empaque deben ser numéricos.", true);
             return false;
         } catch (IllegalArgumentException e) {
-            view.showMessage(e.getMessage());
+            view.showMessage(e.getMessage(), true);
             return false;
         }
 
@@ -534,11 +782,10 @@ public class OrdersController {
         }
         copy.setDiscount(source.getDiscount());
         if (source.getTax() != null) {
-            copy.setTax(new ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Tax(
-                    source.getTax().getTaxRate()));
+            copy.setTax(new Tax(source.getTax().getTaxRate()));
         }
         if (source.getPackaging() != null) {
-            copy.setPackaging(new ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Packaging(
+            copy.setPackaging(new Packaging(
                     source.getPackaging().getPackagingType(),
                     source.getPackaging().getUnitCost(),
                     source.getPackaging().getQuantity()));
