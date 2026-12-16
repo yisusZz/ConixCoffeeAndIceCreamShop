@@ -1,22 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence;
 
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Sorts;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.bson.Document;
 
-/**
- *
- * @author Aleandro Fuel
- */
 public class CustomerMongoManager {
 
     private MongoCollection<Document> getCollection() {
@@ -28,7 +19,7 @@ public class CustomerMongoManager {
     }
 
     public List<Customer> readCustomers() {
-        seedFromJsonIfEmpty();
+        
         List<Customer> customers = new ArrayList<>();
 
         for (Document document : getCollection().find()
@@ -69,19 +60,6 @@ public class CustomerMongoManager {
         return getCollection().countDocuments();
     }
 
-    private void seedFromJsonIfEmpty() {
-        if (getCollection().countDocuments() > 0) {
-            return;
-        }
-
-        try {
-            List<Customer> jsonCustomers = new CustomerJsonManager().loadCustomers();
-            for (Customer customer : jsonCustomers) {
-                createCustomer(customer);
-            }
-        } catch (IOException ignored) {
-        }
-    }
 
     private Document toDocument(Customer customer) {
         return new Document("name", customer.getName())
