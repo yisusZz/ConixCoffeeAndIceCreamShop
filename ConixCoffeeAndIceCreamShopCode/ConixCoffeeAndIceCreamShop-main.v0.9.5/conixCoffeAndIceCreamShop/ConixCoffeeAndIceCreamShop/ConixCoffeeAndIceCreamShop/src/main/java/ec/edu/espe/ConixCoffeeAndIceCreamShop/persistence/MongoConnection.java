@@ -20,7 +20,11 @@ import org.bson.Document;
  */
 public class MongoConnection {
 
-    private static final Path URI_FILE = Paths.get("mongodb.uri");
+    private static final Path URI_FILE = Paths.get(
+            System.getProperty("user.home"),
+            ".conix",
+            "mongodb.uri"
+    );
     private static final String DATABASE_NAME = "ConixCoffeeAndIceCreamShop";
 
     private static MongoClient client;
