@@ -20,11 +20,12 @@ import org.bson.Document;
  */
 public class MongoConnection {
 
-    private static final Path URI_FILE = Paths.get(
+    private static final Path LOCAL_URI_FILE = Paths.get(
             System.getProperty("user.home"),
             ".conix",
             "mongodb.uri"
     );
+    private static final Path PROJECT_URI_FILE = Paths.get("mongodb.uri");
     private static final String DATABASE_NAME = "ConixCoffeeAndIceCreamShop";
 
     private static MongoClient client;
@@ -41,8 +42,10 @@ public class MongoConnection {
     }
 
     private static String readUri() {
+        Path file = Files.exists(LOCAL_URI_FILE) ? LOCAL_URI_FILE : PROJECT_URI_FILE;
+
         try {
-            String uri = Files.readString(URI_FILE, StandardCharsets.UTF_8)
+            String uri = Files.readString(file, StandardCharsets.UTF_8)
                     .replace("﻿", "")
                     .trim();
 
@@ -54,7 +57,8 @@ public class MongoConnection {
             return uri;
         } catch (IOException e) {
             throw new IllegalStateException(
-                    "The file mongodb.uri was not found in the project folder.", e);
+                    "The file mongodb.uri was not found in "
+                    + file.toAbsolutePath() + ".", e);
         }
     }
 
