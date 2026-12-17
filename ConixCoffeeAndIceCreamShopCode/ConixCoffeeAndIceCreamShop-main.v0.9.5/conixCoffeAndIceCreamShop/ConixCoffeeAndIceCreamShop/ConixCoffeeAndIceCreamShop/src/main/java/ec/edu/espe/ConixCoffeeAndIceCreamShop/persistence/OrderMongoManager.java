@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence;
 
 import com.mongodb.client.MongoCollection;
@@ -21,10 +17,6 @@ import java.util.List;
 import java.util.Map;
 import org.bson.Document;
 
-/**
- *
- * @author Aleandro Fuel
- */
 public class OrderMongoManager {
 
     private static final DateTimeFormatter DATE_FORMAT =

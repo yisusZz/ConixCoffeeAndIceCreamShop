@@ -1,9 +1,5 @@
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.model;
 
-/**
- *
- * @author Isabel Espinosa, EsFuGa
- */
 public class Beverage extends Product {
 
     private char size;

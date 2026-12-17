@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.controller;
 
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.User;
@@ -27,10 +23,6 @@ import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmSuppliers;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.view.FrmTaxes;
 import java.io.IOException;
 
-/**
- *
- * @author Jesus Garcia, @ESPE
- */
 public class MainController {
 
     private final FrmMain view;

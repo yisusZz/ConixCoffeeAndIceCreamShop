@@ -1,17 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
 import java.awt.event.ActionListener;
 import javax.swing.JTable;
 import javax.swing.table.TableModel;
 
-/**
- *
- * @author Jesus Garcia, @ESPE
- */
 public class FrmPrint extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPrint.class.getName());

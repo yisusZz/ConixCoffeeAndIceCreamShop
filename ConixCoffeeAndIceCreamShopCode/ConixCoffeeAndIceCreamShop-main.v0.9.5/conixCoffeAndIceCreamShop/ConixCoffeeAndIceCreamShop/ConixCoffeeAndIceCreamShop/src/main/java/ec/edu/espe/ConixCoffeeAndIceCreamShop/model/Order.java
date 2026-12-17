@@ -1,4 +1,3 @@
-
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.model;
 
 import java.util.ArrayList;

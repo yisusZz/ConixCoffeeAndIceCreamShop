@@ -1,17 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
 import java.awt.event.ActionListener;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.TableModel;
 
-/**
- *
- * @author Jesus Garcia, @ESPE
- */
 public class FrmTaxes extends javax.swing.JFrame {
 
     /**

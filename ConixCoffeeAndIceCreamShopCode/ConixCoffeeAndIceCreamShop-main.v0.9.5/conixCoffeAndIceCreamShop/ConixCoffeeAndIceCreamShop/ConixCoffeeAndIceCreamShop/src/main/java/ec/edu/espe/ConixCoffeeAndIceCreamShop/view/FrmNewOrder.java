@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 
 import java.awt.BorderLayout;
@@ -28,10 +24,6 @@ import javax.swing.border.Border;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableModel;
 
-/**
- *
- * @author Jesus Garcia, @ESPE
- */
 public class FrmNewOrder extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmNewOrder.class.getName());

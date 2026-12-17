@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.service;
 
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Customer;
@@ -30,10 +26,6 @@ import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.TaxMongoManager;
 import java.time.LocalTime;
 import java.util.List;
 
-/**
- *
- * @author Jesus Garcia, @ESPE
- */
 public class DataSeeder {
 
     private final CustomerMongoManager customerManager;

@@ -1,8 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.view;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.controller.ProductController;
 import java.util.List;
@@ -12,10 +7,6 @@ import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Product;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.IceCream;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Beverage;
 
-/**
- *
- * @author Aleandro Fuel
- */
 
 public class FrmProduct extends javax.swing.JFrame {
     

@@ -1,16 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.service;
 
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.Ingredient;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence.IngredientMongoManager;
 
-/**
- *
- * @author Jesus Garcia, @ESPE
- */
 public class InventoryService {
 
     private final IngredientMongoManager ingredientManager;

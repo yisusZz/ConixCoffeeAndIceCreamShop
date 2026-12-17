@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espe.ConixCoffeeAndIceCreamShop.persistence;
 
 import com.mongodb.client.MongoCollection;
@@ -9,10 +5,6 @@ import com.mongodb.client.model.Filters;
 import ec.edu.espe.ConixCoffeeAndIceCreamShop.model.User;
 import org.bson.Document;
 
-/**
- *
- * @author Jesus Garcia, @ESPE
- */
 public class UserMongoManager {
 
     private MongoCollection<Document> getCollection() {
