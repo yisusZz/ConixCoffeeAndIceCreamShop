@@ -8,6 +8,7 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,24 +43,57 @@ public class MongoConnection {
     }
 
     private static String readUri() {
-        Path file = Files.exists(LOCAL_URI_FILE) ? LOCAL_URI_FILE : PROJECT_URI_FILE;
+        String uri = readFromFile(LOCAL_URI_FILE);
+
+        if (uri == null) {
+            uri = readFromFile(PROJECT_URI_FILE);
+        }
+
+        if (uri == null) {
+            uri = readFromResource();
+        }
+
+        if (uri == null) {
+            throw new IllegalStateException(
+                    "Paste your MongoDB URI in the file mongodb.uri");
+        }
+
+        return uri;
+    }
+
+    private static String readFromFile(Path file) {
+        if (!Files.exists(file)) {
+            return null;
+        }
 
         try {
-            String uri = Files.readString(file, StandardCharsets.UTF_8)
-                    .replace("﻿", "")
-                    .trim();
+            return clean(Files.readString(file, StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            return null;
+        }
+    }
 
-            if (!uri.startsWith("mongodb")) {
-                throw new IllegalStateException(
-                        "Paste your MongoDB URI in the file mongodb.uri");
+    private static String readFromResource() {
+        try (InputStream in = MongoConnection.class
+                .getResourceAsStream("/mongodb.uri")) {
+            if (in == null) {
+                return null;
             }
 
-            return uri;
+            return clean(new String(in.readAllBytes(), StandardCharsets.UTF_8));
         } catch (IOException e) {
-            throw new IllegalStateException(
-                    "The file mongodb.uri was not found in "
-                    + file.toAbsolutePath() + ".", e);
+            return null;
         }
+    }
+
+    private static String clean(String uri) {
+        String trimmed = uri.replace("\uFEFF", "").trim();
+
+        if (!trimmed.startsWith("mongodb")) {
+            return null;
+        }
+
+        return trimmed;
     }
 
     public static void main(String[] args) {
